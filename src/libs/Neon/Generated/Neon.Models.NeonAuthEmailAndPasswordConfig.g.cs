@@ -54,7 +54,9 @@ namespace Neon
         public required bool SendVerificationEmailOnSignIn { get; set; }
 
         /// <summary>
-        /// Whether to disable new user sign ups
+        /// Whether to disable new user sign ups. When true, email and password sign-up is rejected, and an email OTP sign-in<br/>
+        /// for an email with no account returns the same response as for a known account but sends no OTP, so the<br/>
+        /// subsequent verification fails with `INVALID_OTP`. Existing users are unaffected.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("disable_sign_up")]
         [global::System.Text.Json.Serialization.JsonRequired]
@@ -97,7 +99,9 @@ namespace Neon
         /// Whether to send a verification email when users sign in
         /// </param>
         /// <param name="disableSignUp">
-        /// Whether to disable new user sign ups
+        /// Whether to disable new user sign ups. When true, email and password sign-up is rejected, and an email OTP sign-in<br/>
+        /// for an email with no account returns the same response as for a known account but sends no OTP, so the<br/>
+        /// subsequent verification fails with `INVALID_OTP`. Existing users are unaffected.
         /// </param>
         /// <param name="revokeSessionsOnPasswordReset">
         /// Whether all of a user's sessions are revoked when their password is reset

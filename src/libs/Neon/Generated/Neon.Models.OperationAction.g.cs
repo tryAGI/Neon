@@ -51,6 +51,10 @@ namespace Neon
         /// <summary>
         ///
         /// </summary>
+        EpcEndpointIntent,
+        /// <summary>
+        ///
+        /// </summary>
         EpcSync,
         /// <summary>
         ///
@@ -176,6 +180,7 @@ namespace Neon
                 OperationAction.DeleteTimeline => "delete_timeline",
                 OperationAction.DetachParentBranch => "detach_parent_branch",
                 OperationAction.DisableMaintenance => "disable_maintenance",
+                OperationAction.EpcEndpointIntent => "epc_endpoint_intent",
                 OperationAction.EpcSync => "epc_sync",
                 OperationAction.FinalizeMigration => "finalize_migration",
                 OperationAction.ImportData => "import_data",
@@ -222,6 +227,7 @@ namespace Neon
                 "delete_timeline" => OperationAction.DeleteTimeline,
                 "detach_parent_branch" => OperationAction.DetachParentBranch,
                 "disable_maintenance" => OperationAction.DisableMaintenance,
+                "epc_endpoint_intent" => OperationAction.EpcEndpointIntent,
                 "epc_sync" => OperationAction.EpcSync,
                 "finalize_migration" => OperationAction.FinalizeMigration,
                 "import_data" => OperationAction.ImportData,
