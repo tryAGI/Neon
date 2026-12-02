@@ -73,6 +73,8 @@ namespace Neon
         /// including the platform-internal `function` and `system` credentials —<br/>
         /// is reported as not found, indistinguishable from an unknown<br/>
         /// `token_id`.<br/>
+        /// A credential whose AI Gateway policy is managed by Neon can't be<br/>
+        /// rotated and returns 403 with code `AIGW_CREDENTIAL_NEON_MANAGED`.<br/>
         /// **Note**: This endpoint is currently in Beta.
         /// </summary>
         /// <param name="projectId"></param>
@@ -126,6 +128,8 @@ namespace Neon
         /// including the platform-internal `function` and `system` credentials —<br/>
         /// is reported as not found, indistinguishable from an unknown<br/>
         /// `token_id`.<br/>
+        /// A credential whose AI Gateway policy is managed by Neon can't be<br/>
+        /// rotated and returns 403 with code `AIGW_CREDENTIAL_NEON_MANAGED`.<br/>
         /// **Note**: This endpoint is currently in Beta.
         /// </summary>
         /// <param name="projectId"></param>

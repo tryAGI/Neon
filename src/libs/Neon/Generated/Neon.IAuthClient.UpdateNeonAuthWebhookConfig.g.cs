@@ -51,10 +51,18 @@ namespace Neon
         /// Whether the webhook is active.
         /// </param>
         /// <param name="webhookUrl">
-        /// Destination URL that receives webhook event payloads.
+        /// Destination URL that receives webhook event payloads. Must use `https://` and a public hostname:<br/>
+        /// `localhost`, IP-address literals, hostnames that resolve to private or link-local addresses,<br/>
+        /// URLs with embedded credentials, and Neon-hosted domains are rejected.<br/>
+        /// The one exception under the Neon domains is a Neon Functions invocation URL<br/>
+        /// (`https://br-&lt;branch_id&gt;-&lt;slug&gt;.compute.c-&lt;N&gt;.&lt;region&gt;.aws.neon.tech/...`), which is accepted.
         /// </param>
         /// <param name="enabledEvents">
-        /// Event types that trigger this webhook. Covers user lifecycle, email/OTP delivery, organization invitations, and phone verification events; see the enum for exact values.
+        /// Event types that trigger this webhook. Covers user lifecycle, email/OTP delivery, organization invitations, and phone verification events; see the enum for exact values.<br/>
+        /// `send.otp` fires whenever an email OTP is sent and, when the phone number plugin is enabled, whenever a phone OTP is sent (`delivery_preference: "sms"`).<br/>
+        /// It also fires for a first-time email OTP sign-in where no user exists yet: the payload's `user` then contains only `email` (lowercased)<br/>
+        /// and `event_data.user_exists` is `false`. For an existing user, `user` carries the full user object and `user_exists` is `true`.<br/>
+        /// A failed `send.otp` delivery for an email OTP is logged and the sign-in request still returns 200, so the response does not reveal whether an account exists.
         /// </param>
         /// <param name="timeoutSeconds">
         /// Maximum time, in seconds, to wait for a response from the webhook endpoint.<br/>

@@ -68,7 +68,9 @@ namespace Neon
         /// Whether to send a verification email when a user with an unverified email signs in.
         /// </param>
         /// <param name="disableSignUp">
-        /// Whether to disable new user sign ups. When omitted, the current setting is not changed.
+        /// Whether to disable new user sign ups. When true, email and password sign-up is rejected, and an email OTP sign-in<br/>
+        /// for an email with no account returns the same response as for a known account but sends no OTP, so the<br/>
+        /// subsequent verification fails with `INVALID_OTP`. Existing users are unaffected. When omitted, the current setting is not changed.
         /// </param>
         /// <param name="revokeSessionsOnPasswordReset">
         /// Whether all of a user's sessions are revoked when their password is reset. When omitted, the current setting is not changed.

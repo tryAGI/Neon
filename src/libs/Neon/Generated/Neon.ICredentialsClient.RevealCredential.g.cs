@@ -15,6 +15,8 @@ namespace Neon
         /// `token_id` that does not belong to this project.<br/>
         /// A credential issued before secret retrieval was supported has no<br/>
         /// recoverable secret and returns 409 — rotate it to obtain one.<br/>
+        /// A credential whose AI Gateway policy is managed by Neon can't be<br/>
+        /// revealed and returns 403 with code `AIGW_CREDENTIAL_NEON_MANAGED`.<br/>
         /// **Note**: This endpoint is currently in Beta.
         /// </summary>
         /// <param name="projectId"></param>
@@ -40,6 +42,8 @@ namespace Neon
         /// `token_id` that does not belong to this project.<br/>
         /// A credential issued before secret retrieval was supported has no<br/>
         /// recoverable secret and returns 409 — rotate it to obtain one.<br/>
+        /// A credential whose AI Gateway policy is managed by Neon can't be<br/>
+        /// revealed and returns 403 with code `AIGW_CREDENTIAL_NEON_MANAGED`.<br/>
         /// **Note**: This endpoint is currently in Beta.
         /// </summary>
         /// <param name="projectId"></param>

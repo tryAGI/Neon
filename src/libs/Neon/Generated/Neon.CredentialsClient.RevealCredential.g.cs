@@ -56,6 +56,8 @@ namespace Neon
         /// `token_id` that does not belong to this project.<br/>
         /// A credential issued before secret retrieval was supported has no<br/>
         /// recoverable secret and returns 409 — rotate it to obtain one.<br/>
+        /// A credential whose AI Gateway policy is managed by Neon can't be<br/>
+        /// revealed and returns 403 with code `AIGW_CREDENTIAL_NEON_MANAGED`.<br/>
         /// **Note**: This endpoint is currently in Beta.
         /// </summary>
         /// <param name="projectId"></param>
@@ -92,6 +94,8 @@ namespace Neon
         /// `token_id` that does not belong to this project.<br/>
         /// A credential issued before secret retrieval was supported has no<br/>
         /// recoverable secret and returns 409 — rotate it to obtain one.<br/>
+        /// A credential whose AI Gateway policy is managed by Neon can't be<br/>
+        /// revealed and returns 403 with code `AIGW_CREDENTIAL_NEON_MANAGED`.<br/>
         /// **Note**: This endpoint is currently in Beta.
         /// </summary>
         /// <param name="projectId"></param>
@@ -362,6 +366,43 @@ namespace Neon
                                 retryReason: global::System.String.Empty,
                                 cancellationToken: __effectiveCancellationToken)).ConfigureAwait(false);
                 }
+                            // The credential's AI Gateway policy is managed by Neon, so it can't be revealed (code `AIGW_CREDENTIAL_NEON_MANAGED`).
+                            if ((int)__response.StatusCode == 403)
+                            {
+                                string? __content_403 = null;
+                                global::System.Exception? __exception_403 = null;
+                                global::Neon.GeneralError? __value_403 = null;
+                                try
+                                {
+                                    if (__effectiveReadResponseAsString)
+                                    {
+                                        __content_403 = await __response.Content.ReadAsStringAsync(__effectiveCancellationToken).ConfigureAwait(false);
+                                        __value_403 = __content_403 is not { Length: > 0 } ? null : global::Neon.GeneralError.FromJson(__content_403, JsonSerializerContext);
+                                    }
+                                    else
+                                    {
+                                        __content_403 = await __response.Content.ReadAsStringAsync(__effectiveCancellationToken).ConfigureAwait(false);
+
+                                        __value_403 = __content_403 is not { Length: > 0 } ? null : global::Neon.GeneralError.FromJson(__content_403, JsonSerializerContext);
+                                    }
+                                }
+                                catch (global::System.Exception __ex)
+                                {
+                                    __exception_403 = __ex;
+                                }
+
+
+                                throw global::Neon.ApiException<global::Neon.GeneralError>.Create(
+                                    statusCode: __response.StatusCode,
+                                    message: __content_403 is { Length: > 0 } ? __content_403 : __response.ReasonPhrase ?? string.Empty,
+                                    innerException: __exception_403,
+                                    responseBody: __content_403,
+                                    responseObject: __value_403,
+                                    responseHeaders: global::System.Linq.Enumerable.ToDictionary(
+                                        __response.Headers,
+                                        h => h.Key,
+                                        h => h.Value));
+                            }
                             // Credential not found
                             if ((int)__response.StatusCode == 404)
                             {
