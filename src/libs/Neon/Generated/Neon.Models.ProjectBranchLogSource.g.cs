@@ -11,6 +11,10 @@ namespace Neon
         /// <summary>
         ///
         /// </summary>
+        AiGateway,
+        /// <summary>
+        ///
+        /// </summary>
         Function,
         /// <summary>
         ///
@@ -38,6 +42,7 @@ namespace Neon
         {
             return value switch
             {
+                ProjectBranchLogSource.AiGateway => "ai_gateway",
                 ProjectBranchLogSource.Function => "function",
                 ProjectBranchLogSource.NeonAuth => "neon_auth",
                 ProjectBranchLogSource.PgEndpoint => "pg_endpoint",
@@ -52,6 +57,7 @@ namespace Neon
         {
             return value switch
             {
+                "ai_gateway" => ProjectBranchLogSource.AiGateway,
                 "function" => ProjectBranchLogSource.Function,
                 "neon_auth" => ProjectBranchLogSource.NeonAuth,
                 "pg_endpoint" => ProjectBranchLogSource.PgEndpoint,

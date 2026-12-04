@@ -45,13 +45,33 @@ namespace Neon
         public required string CreatedAt { get; set; }
 
         /// <summary>
-        /// The NAMES of the deployment's environment variables, sorted.<br/>
-        /// Values are encrypted at rest and are never returned — they are<br/>
-        /// write-only. To change a value, deploy the variable with the new<br/>
-        /// value; to remove a variable, deploy it with an empty value.
+        /// The NAMES of ALL the deployment's environment variables, secrets<br/>
+        /// and config alike, sorted. Omitted when there are none. `secrets`<br/>
+        /// and `config` split the same names by class.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("environment")]
         public global::System.Collections.Generic.IList<string>? Environment { get; set; }
+
+        /// <summary>
+        /// The NAMES of the deployment's secret variables, sorted. Omitted<br/>
+        /// when there are none. Secret values are encrypted at rest and are<br/>
+        /// never returned — they are write-only. To change a value, deploy<br/>
+        /// the variable with the new value in `environment`; to remove it,<br/>
+        /// deploy it with an empty value in `environment`. A secret can never<br/>
+        /// become config.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("secrets")]
+        public global::System.Collections.Generic.IList<string>? Secrets { get; set; }
+
+        /// <summary>
+        /// The deployment's config variables, name to value. Omitted when<br/>
+        /// there are none. Config values are encrypted at rest but are<br/>
+        /// returned here. To change one, deploy it in `config`; to remove it,<br/>
+        /// deploy it with an empty value in `config`; to make it a secret,<br/>
+        /// deploy it with a value in `environment`.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("config")]
+        public global::System.Collections.Generic.Dictionary<string, string>? Config { get; set; }
 
         /// <summary>
         /// Human-readable reason the deployment build failed. Present only<br/>
@@ -79,10 +99,24 @@ namespace Neon
         /// <param name="runtime"></param>
         /// <param name="createdAt"></param>
         /// <param name="environment">
-        /// The NAMES of the deployment's environment variables, sorted.<br/>
-        /// Values are encrypted at rest and are never returned — they are<br/>
-        /// write-only. To change a value, deploy the variable with the new<br/>
-        /// value; to remove a variable, deploy it with an empty value.
+        /// The NAMES of ALL the deployment's environment variables, secrets<br/>
+        /// and config alike, sorted. Omitted when there are none. `secrets`<br/>
+        /// and `config` split the same names by class.
+        /// </param>
+        /// <param name="secrets">
+        /// The NAMES of the deployment's secret variables, sorted. Omitted<br/>
+        /// when there are none. Secret values are encrypted at rest and are<br/>
+        /// never returned — they are write-only. To change a value, deploy<br/>
+        /// the variable with the new value in `environment`; to remove it,<br/>
+        /// deploy it with an empty value in `environment`. A secret can never<br/>
+        /// become config.
+        /// </param>
+        /// <param name="config">
+        /// The deployment's config variables, name to value. Omitted when<br/>
+        /// there are none. Config values are encrypted at rest but are<br/>
+        /// returned here. To change one, deploy it in `config`; to remove it,<br/>
+        /// deploy it with an empty value in `config`; to make it a secret,<br/>
+        /// deploy it with a value in `environment`.
         /// </param>
         /// <param name="error">
         /// Human-readable reason the deployment build failed. Present only<br/>
@@ -98,6 +132,8 @@ namespace Neon
             string runtime,
             string createdAt,
             global::System.Collections.Generic.IList<string>? environment,
+            global::System.Collections.Generic.IList<string>? secrets,
+            global::System.Collections.Generic.Dictionary<string, string>? config,
             string? error)
         {
             this.Id = id;
@@ -106,6 +142,8 @@ namespace Neon
             this.Runtime = runtime ?? throw new global::System.ArgumentNullException(nameof(runtime));
             this.CreatedAt = createdAt ?? throw new global::System.ArgumentNullException(nameof(createdAt));
             this.Environment = environment;
+            this.Secrets = secrets;
+            this.Config = config;
             this.Error = error;
         }
 

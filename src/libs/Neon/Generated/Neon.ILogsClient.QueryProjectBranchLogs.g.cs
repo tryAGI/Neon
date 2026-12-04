@@ -19,6 +19,8 @@ namespace Neon
         /// expression.<br/>
         /// `source=neon_auth` returns a 404 `telemetry_not_enabled` response when<br/>
         /// Neon Auth logs are not enabled for this project.<br/>
+        /// `source=ai_gateway` returns a 404 `telemetry_not_enabled` response when<br/>
+        /// AI Gateway logs are not enabled for this project.<br/>
         /// Give the window either as `since` — a duration ending at `end_time`, or<br/>
         /// at the current time when `end_time` is omitted — or as an explicit<br/>
         /// `start_time`. Supplying both is rejected.<br/>
@@ -57,6 +59,8 @@ namespace Neon
         /// expression.<br/>
         /// `source=neon_auth` returns a 404 `telemetry_not_enabled` response when<br/>
         /// Neon Auth logs are not enabled for this project.<br/>
+        /// `source=ai_gateway` returns a 404 `telemetry_not_enabled` response when<br/>
+        /// AI Gateway logs are not enabled for this project.<br/>
         /// Give the window either as `since` — a duration ending at `end_time`, or<br/>
         /// at the current time when `end_time` is omitted — or as an explicit<br/>
         /// `start_time`. Supplying both is rejected.<br/>
@@ -95,6 +99,8 @@ namespace Neon
         /// expression.<br/>
         /// `source=neon_auth` returns a 404 `telemetry_not_enabled` response when<br/>
         /// Neon Auth logs are not enabled for this project.<br/>
+        /// `source=ai_gateway` returns a 404 `telemetry_not_enabled` response when<br/>
+        /// AI Gateway logs are not enabled for this project.<br/>
         /// Give the window either as `since` — a duration ending at `end_time`, or<br/>
         /// at the current time when `end_time` is omitted — or as an explicit<br/>
         /// `start_time`. Supplying both is rejected.<br/>

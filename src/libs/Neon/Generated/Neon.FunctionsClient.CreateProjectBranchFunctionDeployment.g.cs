@@ -50,10 +50,16 @@ namespace Neon
         /// <summary>
         /// Deploy code to a function<br/>
         /// Creates a deployment for the function. Supply any subset of zip,<br/>
-        /// environment, and runtime; omitted fields inherit the<br/>
-        /// function's latest version. At least one field must be supplied. The<br/>
-        /// first deployment of a function must include zip. The newest deployment<br/>
-        /// becomes active.<br/>
+        /// environment, config, and runtime; omitted fields inherit the<br/>
+        /// function's latest successful deployment. A deployment whose build<br/>
+        /// failed is never inherited from, so resend its changes with the next<br/>
+        /// deployment. At least one field must be supplied. The first deployment<br/>
+        /// of a function must include zip. The newest deployment becomes active.<br/>
+        /// Environment variables are classified per name as either a **secret**<br/>
+        /// (write-only; set through `environment`) or **config** (readable; set<br/>
+        /// through `config`). A name is in exactly one class. A secret can never be<br/>
+        /// reclassified as config (`409`); a config variable can be made a secret by<br/>
+        /// setting it through `environment`.<br/>
         /// **Note**: This endpoint is currently in Beta.
         /// </summary>
         /// <param name="projectId"></param>
@@ -87,10 +93,16 @@ namespace Neon
         /// <summary>
         /// Deploy code to a function<br/>
         /// Creates a deployment for the function. Supply any subset of zip,<br/>
-        /// environment, and runtime; omitted fields inherit the<br/>
-        /// function's latest version. At least one field must be supplied. The<br/>
-        /// first deployment of a function must include zip. The newest deployment<br/>
-        /// becomes active.<br/>
+        /// environment, config, and runtime; omitted fields inherit the<br/>
+        /// function's latest successful deployment. A deployment whose build<br/>
+        /// failed is never inherited from, so resend its changes with the next<br/>
+        /// deployment. At least one field must be supplied. The first deployment<br/>
+        /// of a function must include zip. The newest deployment becomes active.<br/>
+        /// Environment variables are classified per name as either a **secret**<br/>
+        /// (write-only; set through `environment`) or **config** (readable; set<br/>
+        /// through `config`). A name is in exactly one class. A secret can never be<br/>
+        /// reclassified as config (`409`); a config variable can be made a secret by<br/>
+        /// setting it through `environment`.<br/>
         /// **Note**: This endpoint is currently in Beta.
         /// </summary>
         /// <param name="projectId"></param>
@@ -233,6 +245,14 @@ namespace Neon
                                 __httpRequestContent.Add(
                                     content: new global::System.Net.Http.StringContent(request.Environment ?? string.Empty),
                                     name: "\"environment\"");
+
+                            }
+                            if (request.Config != default)
+                            {
+
+                                __httpRequestContent.Add(
+                                    content: new global::System.Net.Http.StringContent(request.Config ?? string.Empty),
+                                    name: "\"config\"");
 
                             }
 
@@ -567,10 +587,16 @@ namespace Neon
         /// <summary>
         /// Deploy code to a function<br/>
         /// Creates a deployment for the function. Supply any subset of zip,<br/>
-        /// environment, and runtime; omitted fields inherit the<br/>
-        /// function's latest version. At least one field must be supplied. The<br/>
-        /// first deployment of a function must include zip. The newest deployment<br/>
-        /// becomes active.<br/>
+        /// environment, config, and runtime; omitted fields inherit the<br/>
+        /// function's latest successful deployment. A deployment whose build<br/>
+        /// failed is never inherited from, so resend its changes with the next<br/>
+        /// deployment. At least one field must be supplied. The first deployment<br/>
+        /// of a function must include zip. The newest deployment becomes active.<br/>
+        /// Environment variables are classified per name as either a **secret**<br/>
+        /// (write-only; set through `environment`) or **config** (readable; set<br/>
+        /// through `config`). A name is in exactly one class. A secret can never be<br/>
+        /// reclassified as config (`409`); a config variable can be made a secret by<br/>
+        /// setting it through `environment`.<br/>
         /// **Note**: This endpoint is currently in Beta.
         /// </summary>
         /// <param name="projectId"></param>
@@ -578,8 +604,8 @@ namespace Neon
         /// <param name="slug"></param>
         /// <param name="zip">
         /// Optional ZIP archive of the function source code. Omit to reuse the<br/>
-        /// latest version's bundle (a config-only change). Required for the<br/>
-        /// first deployment of a function.<br/>
+        /// latest successful deployment's bundle (a config-only change).<br/>
+        /// Required for the first deployment of a function.<br/>
         /// Place `index.mjs` or `index.js` at the archive root, without a<br/>
         /// containing directory. If both exist, `index.mjs` is loaded. Export a<br/>
         /// request handler function or an object with a `fetch` method. Use<br/>
@@ -591,12 +617,24 @@ namespace Neon
         /// relative paths preserved (including `node_modules` for external<br/>
         /// packages). Node.js built-in modules do not need to be bundled.<br/>
         /// The API does not transpile, bundle, or install dependencies.<br/>
-        /// The ZIP is limited to 32 MiB compressed and 128 MiB extracted, with<br/>
-        /// at most 32,768 entries and 64 MiB per file. Bundle large dependency<br/>
-        /// trees to keep the archive small. ZIPs larger than 32 MiB are rejected<br/>
-        /// with HTTP 413 before creating a deployment. The extracted-size,<br/>
-        /// entry-count, and per-file limits are enforced during the asynchronous<br/>
-        /// build; an accepted upload that exceeds them fails the build.<br/>
+        /// The ZIP is limited to 256 MiB compressed and 1 GiB extracted, with<br/>
+        /// at most 262,144 entries and 262,144 directories (counting those its<br/>
+        /// file paths imply). A single file may be as large as the whole<br/>
+        /// 1 GiB. Archives with more than 65,535 entries need ZIP64, which<br/>
+        /// standard zip tools write automatically. Bundle large dependency<br/>
+        /// trees to keep the archive small. ZIPs larger than 256 MiB are<br/>
+        /// rejected with HTTP 413 before creating a deployment. The<br/>
+        /// extracted-size, entry and directory limits are enforced during the<br/>
+        /// asynchronous build; an accepted upload that exceeds them fails the<br/>
+        /// build.<br/>
+        /// The build also repackages the files into a compressed image that<br/>
+        /// must fit in the build's 256 MiB of scratch space, so a little under<br/>
+        /// 256 MiB in practice. The image is usually no larger than the<br/>
+        /// ZIP, but large, highly compressible files (such as big source maps<br/>
+        /// or generated JavaScript) can make it a few percent larger, so a ZIP<br/>
+        /// close to 256 MiB made mostly of such files can fail the build with<br/>
+        /// an `image_too_large` error. Remove files the function does not<br/>
+        /// need, or split the code across several functions.<br/>
         /// For example, a self-contained ESM bundle needs only `index.mjs`<br/>
         /// at the ZIP root. The Neon CLI bundles source into this layout by<br/>
         /// default; `neon function deploy --no-bundle` packages a prebuilt<br/>
@@ -604,8 +642,8 @@ namespace Neon
         /// </param>
         /// <param name="zipname">
         /// Optional ZIP archive of the function source code. Omit to reuse the<br/>
-        /// latest version's bundle (a config-only change). Required for the<br/>
-        /// first deployment of a function.<br/>
+        /// latest successful deployment's bundle (a config-only change).<br/>
+        /// Required for the first deployment of a function.<br/>
         /// Place `index.mjs` or `index.js` at the archive root, without a<br/>
         /// containing directory. If both exist, `index.mjs` is loaded. Export a<br/>
         /// request handler function or an object with a `fetch` method. Use<br/>
@@ -617,12 +655,24 @@ namespace Neon
         /// relative paths preserved (including `node_modules` for external<br/>
         /// packages). Node.js built-in modules do not need to be bundled.<br/>
         /// The API does not transpile, bundle, or install dependencies.<br/>
-        /// The ZIP is limited to 32 MiB compressed and 128 MiB extracted, with<br/>
-        /// at most 32,768 entries and 64 MiB per file. Bundle large dependency<br/>
-        /// trees to keep the archive small. ZIPs larger than 32 MiB are rejected<br/>
-        /// with HTTP 413 before creating a deployment. The extracted-size,<br/>
-        /// entry-count, and per-file limits are enforced during the asynchronous<br/>
-        /// build; an accepted upload that exceeds them fails the build.<br/>
+        /// The ZIP is limited to 256 MiB compressed and 1 GiB extracted, with<br/>
+        /// at most 262,144 entries and 262,144 directories (counting those its<br/>
+        /// file paths imply). A single file may be as large as the whole<br/>
+        /// 1 GiB. Archives with more than 65,535 entries need ZIP64, which<br/>
+        /// standard zip tools write automatically. Bundle large dependency<br/>
+        /// trees to keep the archive small. ZIPs larger than 256 MiB are<br/>
+        /// rejected with HTTP 413 before creating a deployment. The<br/>
+        /// extracted-size, entry and directory limits are enforced during the<br/>
+        /// asynchronous build; an accepted upload that exceeds them fails the<br/>
+        /// build.<br/>
+        /// The build also repackages the files into a compressed image that<br/>
+        /// must fit in the build's 256 MiB of scratch space, so a little under<br/>
+        /// 256 MiB in practice. The image is usually no larger than the<br/>
+        /// ZIP, but large, highly compressible files (such as big source maps<br/>
+        /// or generated JavaScript) can make it a few percent larger, so a ZIP<br/>
+        /// close to 256 MiB made mostly of such files can fail the build with<br/>
+        /// an `image_too_large` error. Remove files the function does not<br/>
+        /// need, or split the code across several functions.<br/>
         /// For example, a self-contained ESM bundle needs only `index.mjs`<br/>
         /// at the ZIP root. The Neon CLI bundles source into this layout by<br/>
         /// default; `neon function deploy --no-bundle` packages a prebuilt<br/>
@@ -630,13 +680,29 @@ namespace Neon
         /// </param>
         /// <param name="runtime"></param>
         /// <param name="environment">
-        /// Optional JSON object (a string-to-string map) of environment<br/>
-        /// variables for the deployment, e.g. {"KEY":"VALUE"}. Carried as a<br/>
-        /// JSON-encoded string because multipart form data does not support<br/>
-        /// typed object parts.<br/>
-        /// Values are write-only: they are encrypted at rest, and responses<br/>
-        /// carry only the variable names (the `environment` array), never the<br/>
-        /// values.
+        /// Optional JSON object (a string-to-string map) patching the<br/>
+        /// deployment's SECRET variables, e.g. {"KEY":"VALUE"}: a non-empty<br/>
+        /// value upserts, an empty string deletes, and names absent from the<br/>
+        /// patch are inherited from the latest successful deployment. Carried<br/>
+        /// as a JSON-encoded string because multipart form data does not<br/>
+        /// support typed object parts.<br/>
+        /// Secret values are write-only: they are encrypted at rest, and<br/>
+        /// responses carry only their names (the `secrets` array and the<br/>
+        /// `environment` union), never the values. Setting a value here for a<br/>
+        /// name that is currently config moves it to the secret set. A name<br/>
+        /// given in both `environment` and `config` is rejected (400).
+        /// </param>
+        /// <param name="config">
+        /// Optional JSON object (a string-to-string map) patching the<br/>
+        /// deployment's CONFIG variables, with the same patch semantics as<br/>
+        /// `environment`. Config values are encrypted at rest but ARE returned<br/>
+        /// by the API (the `config` map), so use it only for values that may<br/>
+        /// be read back. Setting a value for a name that is currently a secret<br/>
+        /// is rejected (409, `secret_reclassified`): a secret never becomes<br/>
+        /// readable. Delete the secret first, then set the config variable in a<br/>
+        /// later deployment. While config variables are not yet available for<br/>
+        /// the project, a deployment that supplies `config` is rejected (400,<br/>
+        /// `function_config_variables_unavailable`).
         /// </param>
         /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>
         /// <param name="cancellationToken">The token to cancel the operation with</param>
@@ -649,6 +715,7 @@ namespace Neon
             string? zipname = default,
             global::Neon.FunctionDeployRequestRuntime? runtime = default,
             string? environment = default,
+            string? config = default,
             global::Neon.AutoSDKRequestOptions? requestOptions = default,
             global::System.Threading.CancellationToken cancellationToken = default)
         {
@@ -658,6 +725,7 @@ namespace Neon
                 Zipname = zipname,
                 Runtime = runtime,
                 Environment = environment,
+                Config = config,
             };
 
             return await CreateProjectBranchFunctionDeploymentAsync(
