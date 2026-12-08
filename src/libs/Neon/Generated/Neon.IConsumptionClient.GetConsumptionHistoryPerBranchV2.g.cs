@@ -36,6 +36,10 @@ namespace Neon
         /// <param name="granularity"></param>
         /// <param name="orgId"></param>
         /// <param name="metrics"></param>
+        /// <param name="groupBy">
+        /// Dimension to split AI Gateway metrics by. `model` returns one value per model.<br/>
+        /// Only available to organizations that have it enabled.
+        /// </param>
         /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>
         /// <param name="cancellationToken">The token to cancel the operation with</param>
         /// <exception cref="global::Neon.ApiException"></exception>
@@ -49,6 +53,7 @@ namespace Neon
             string? cursor = default,
             int? limit = default,
             global::System.Collections.Generic.IList<string>? branchIds = default,
+            global::Neon.ConsumptionHistoryGroupBy? groupBy = default,
             global::Neon.AutoSDKRequestOptions? requestOptions = default,
             global::System.Threading.CancellationToken cancellationToken = default);
         /// <summary>
@@ -83,6 +88,10 @@ namespace Neon
         /// <param name="granularity"></param>
         /// <param name="orgId"></param>
         /// <param name="metrics"></param>
+        /// <param name="groupBy">
+        /// Dimension to split AI Gateway metrics by. `model` returns one value per model.<br/>
+        /// Only available to organizations that have it enabled.
+        /// </param>
         /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>
         /// <param name="cancellationToken">The token to cancel the operation with</param>
         /// <exception cref="global::Neon.ApiException"></exception>
@@ -96,6 +105,7 @@ namespace Neon
             string? cursor = default,
             int? limit = default,
             global::System.Collections.Generic.IList<string>? branchIds = default,
+            global::Neon.ConsumptionHistoryGroupBy? groupBy = default,
             global::Neon.AutoSDKRequestOptions? requestOptions = default,
             global::System.Threading.CancellationToken cancellationToken = default);
     }

@@ -23,6 +23,14 @@ namespace Neon
         public required int Value { get; set; }
 
         /// <summary>
+        /// AI Gateway model the value belongs to, as the model's short id listed by<br/>
+        /// `/v1/models` (for example `claude-opus-4-8`). Present only when the request sets<br/>
+        /// `group_by=model`. Usage that has no model name is reported as `unknown`.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("model")]
+        public string? Model { get; set; }
+
+        /// <summary>
         /// Additional properties that are not explicitly defined in the schema
         /// </summary>
         [global::System.Text.Json.Serialization.JsonExtensionData]
@@ -37,15 +45,22 @@ namespace Neon
         /// <param name="value">
         /// Measured quantity for the metric named by `metric_name`.
         /// </param>
+        /// <param name="model">
+        /// AI Gateway model the value belongs to, as the model's short id listed by<br/>
+        /// `/v1/models` (for example `claude-opus-4-8`). Present only when the request sets<br/>
+        /// `group_by=model`. Usage that has no model name is reported as `unknown`.
+        /// </param>
 #if NET7_0_OR_GREATER
         [global::System.Diagnostics.CodeAnalysis.SetsRequiredMembers]
 #endif
         public ConsumptionMetricValue(
             string metricName,
-            int value)
+            int value,
+            string? model)
         {
             this.MetricName = metricName ?? throw new global::System.ArgumentNullException(nameof(metricName));
             this.Value = value;
+            this.Model = model;
         }
 
         /// <summary>

@@ -35,7 +35,8 @@ namespace Neon
             ref global::System.DateTime to,
             ref global::Neon.ConsumptionHistoryGranularity granularity,
             ref string orgId,
-            global::System.Collections.Generic.IList<string> metrics);
+            global::System.Collections.Generic.IList<string> metrics,
+            ref global::Neon.ConsumptionHistoryGroupBy? groupBy);
         partial void PrepareGetConsumptionHistoryPerBranchV2Request(
             global::System.Net.Http.HttpClient httpClient,
             global::System.Net.Http.HttpRequestMessage httpRequestMessage,
@@ -47,7 +48,8 @@ namespace Neon
             global::System.DateTime to,
             global::Neon.ConsumptionHistoryGranularity granularity,
             string orgId,
-            global::System.Collections.Generic.IList<string> metrics);
+            global::System.Collections.Generic.IList<string> metrics,
+            global::Neon.ConsumptionHistoryGroupBy? groupBy);
         partial void ProcessGetConsumptionHistoryPerBranchV2Response(
             global::System.Net.Http.HttpClient httpClient,
             global::System.Net.Http.HttpResponseMessage httpResponseMessage);
@@ -89,6 +91,10 @@ namespace Neon
         /// <param name="granularity"></param>
         /// <param name="orgId"></param>
         /// <param name="metrics"></param>
+        /// <param name="groupBy">
+        /// Dimension to split AI Gateway metrics by. `model` returns one value per model.<br/>
+        /// Only available to organizations that have it enabled.
+        /// </param>
         /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>
         /// <param name="cancellationToken">The token to cancel the operation with</param>
         /// <exception cref="global::Neon.ApiException"></exception>
@@ -102,6 +108,7 @@ namespace Neon
             string? cursor = default,
             int? limit = default,
             global::System.Collections.Generic.IList<string>? branchIds = default,
+            global::Neon.ConsumptionHistoryGroupBy? groupBy = default,
             global::Neon.AutoSDKRequestOptions? requestOptions = default,
             global::System.Threading.CancellationToken cancellationToken = default)
         {
@@ -115,6 +122,7 @@ namespace Neon
                 cursor: cursor,
                 limit: limit,
                 branchIds: branchIds,
+                groupBy: groupBy,
                 requestOptions: requestOptions,
                 cancellationToken: cancellationToken
             ).ConfigureAwait(false);
@@ -153,6 +161,10 @@ namespace Neon
         /// <param name="granularity"></param>
         /// <param name="orgId"></param>
         /// <param name="metrics"></param>
+        /// <param name="groupBy">
+        /// Dimension to split AI Gateway metrics by. `model` returns one value per model.<br/>
+        /// Only available to organizations that have it enabled.
+        /// </param>
         /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>
         /// <param name="cancellationToken">The token to cancel the operation with</param>
         /// <exception cref="global::Neon.ApiException"></exception>
@@ -166,6 +178,7 @@ namespace Neon
             string? cursor = default,
             int? limit = default,
             global::System.Collections.Generic.IList<string>? branchIds = default,
+            global::Neon.ConsumptionHistoryGroupBy? groupBy = default,
             global::Neon.AutoSDKRequestOptions? requestOptions = default,
             global::System.Threading.CancellationToken cancellationToken = default)
         {
@@ -181,7 +194,8 @@ namespace Neon
                 to: ref to,
                 granularity: ref granularity,
                 orgId: ref orgId,
-                metrics: metrics);
+                metrics: metrics,
+                groupBy: ref groupBy);
 
 
             var __authorizations = global::Neon.EndPointSecurityResolver.ResolveAuthorizations(
@@ -219,6 +233,7 @@ namespace Neon
                                 .AddRequiredParameter("granularity", granularity.ToValueString())
                                 .AddRequiredParameter("org_id", orgId)
                                 .AddRequiredParameter("metrics", metrics, delimiter: ",", explode: true)
+                                .AddOptionalParameter("group_by", groupBy?.ToValueString())
                                 ;
                             var __path = __pathBuilder.ToString();
                 __path = global::Neon.AutoSDKRequestOptionsSupport.AppendQueryParameters(
@@ -268,7 +283,8 @@ namespace Neon
                     to: to,
                     granularity: granularity,
                     orgId: orgId,
-                    metrics: metrics);
+                    metrics: metrics,
+                    groupBy: groupBy);
 
                 return __httpRequest;
             }
