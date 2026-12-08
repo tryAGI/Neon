@@ -47,6 +47,7 @@ namespace Neon
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.IList<global::Neon.ConsumptionMetricValue>))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Neon.ConsumptionMetricValue))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Neon.ConsumptionHistoryGranularity), TypeInfoPropertyName = "ConsumptionHistoryGranularity2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Neon.ConsumptionHistoryGroupBy), TypeInfoPropertyName = "ConsumptionHistoryGroupBy2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Neon.GeneralError))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Neon.AllOf<global::Neon.ConsumptionHistoryPerProjectResponse, global::Neon.PaginationResponse>), TypeInfoPropertyName = "AllOfConsumptionHistoryPerProjectResponsePaginationResponse2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Neon.AllOf<global::Neon.ConsumptionHistoryPerProjectV2Response, global::Neon.PaginationResponse>), TypeInfoPropertyName = "AllOfConsumptionHistoryPerProjectV2ResponsePaginationResponse2")]
@@ -58,6 +59,7 @@ namespace Neon
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Guid?))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Neon.ConsumptionHistoryDegradedSource?), TypeInfoPropertyName = "NullableConsumptionHistoryDegradedSource2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Neon.ConsumptionHistoryGranularity?), TypeInfoPropertyName = "NullableConsumptionHistoryGranularity2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Neon.ConsumptionHistoryGroupBy?), TypeInfoPropertyName = "NullableConsumptionHistoryGroupBy2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Neon.AllOf<global::Neon.ConsumptionHistoryPerProjectResponse, global::Neon.PaginationResponse>?), TypeInfoPropertyName = "NullableAllOfConsumptionHistoryPerProjectResponsePaginationResponse2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Neon.AllOf<global::Neon.ConsumptionHistoryPerProjectV2Response, global::Neon.PaginationResponse>?), TypeInfoPropertyName = "NullableAllOfConsumptionHistoryPerProjectV2ResponsePaginationResponse2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Neon.AllOf<global::Neon.ConsumptionHistoryPerBranchV2Response, global::Neon.PaginationResponse>?), TypeInfoPropertyName = "NullableAllOfConsumptionHistoryPerBranchV2ResponsePaginationResponse2")]
@@ -149,7 +151,11 @@ namespace Neon
 
                     || typeToConvert == typeof(global::Neon.ConsumptionHistoryGranularity)
 
-                    || typeToConvert == typeof(global::Neon.ConsumptionHistoryGranularity?);
+                    || typeToConvert == typeof(global::Neon.ConsumptionHistoryGranularity?)
+
+                    || typeToConvert == typeof(global::Neon.ConsumptionHistoryGroupBy)
+
+                    || typeToConvert == typeof(global::Neon.ConsumptionHistoryGroupBy?);
             }
 
             public override global::System.Text.Json.Serialization.JsonConverter CreateConverter(
@@ -174,6 +180,16 @@ namespace Neon
                 if (typeToConvert == typeof(global::Neon.ConsumptionHistoryGranularity?))
                 {
                     return new global::Neon.JsonConverters.ConsumptionHistoryGranularityNullableJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::Neon.ConsumptionHistoryGroupBy))
+                {
+                    return new global::Neon.JsonConverters.ConsumptionHistoryGroupByJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::Neon.ConsumptionHistoryGroupBy?))
+                {
+                    return new global::Neon.JsonConverters.ConsumptionHistoryGroupByNullableJsonConverter();
                 }
                 throw new global::System.NotSupportedException($"No generated enum converter is registered for '{typeToConvert}'.");
             }

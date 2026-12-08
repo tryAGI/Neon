@@ -123,6 +123,7 @@ namespace Neon
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.IList<global::Neon.ConsumptionMetricValue>))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Neon.ConsumptionMetricValue))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Neon.ConsumptionHistoryGranularity), TypeInfoPropertyName = "ConsumptionHistoryGranularity2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Neon.ConsumptionHistoryGroupBy), TypeInfoPropertyName = "ConsumptionHistoryGroupBy2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Neon.AvailablePreloadLibrary))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Neon.AvailablePreloadLibraries))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.IList<global::Neon.AvailablePreloadLibrary>))]
@@ -504,6 +505,7 @@ namespace Neon
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Neon.ProjectMemberOrgRole?), TypeInfoPropertyName = "NullableProjectMemberOrgRole2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Neon.ConsumptionHistoryDegradedSource?), TypeInfoPropertyName = "NullableConsumptionHistoryDegradedSource2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Neon.ConsumptionHistoryGranularity?), TypeInfoPropertyName = "NullableConsumptionHistoryGranularity2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Neon.ConsumptionHistoryGroupBy?), TypeInfoPropertyName = "NullableConsumptionHistoryGroupBy2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Neon.BranchRecoveryInfoDeletionMethod?), TypeInfoPropertyName = "NullableBranchRecoveryInfoDeletionMethod2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Neon.EndpointType?), TypeInfoPropertyName = "NullableEndpointType2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Neon.BranchAnonymizedCreateRequest?), TypeInfoPropertyName = "NullableBranchAnonymizedCreateRequest2")]
@@ -513,8 +515,6 @@ namespace Neon
     #pragma warning restore CS0618
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Neon.VPCEndpointWithRegion?), TypeInfoPropertyName = "NullableVPCEndpointWithRegion2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Neon.PaymentSourceBankCardBrand?), TypeInfoPropertyName = "NullablePaymentSourceBankCardBrand2")]
-    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Neon.BillingAccountState?), TypeInfoPropertyName = "NullableBillingAccountState2")]
-    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Neon.BillingSubscriptionType?), TypeInfoPropertyName = "NullableBillingSubscriptionType2")]
     internal sealed partial class SourceGenerationContextChunk0 : global::System.Text.Json.Serialization.JsonSerializerContext
     {
     }
@@ -528,6 +528,8 @@ namespace Neon
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Neon.AllOf<global::Neon.ProjectResponse, global::Neon.ConnectionURIsResponse, global::Neon.RolesResponse, global::Neon.DatabasesResponse, global::Neon.OperationsResponse, global::Neon.BranchResponse, global::Neon.EndpointsResponse>), TypeInfoPropertyName = "EndpointsResponse_94af327886d2127e")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Neon.AllOf<global::Neon.ProjectResponse, global::Neon.ConnectionURIsResponse, global::Neon.RolesResponse, global::Neon.DatabasesResponse, global::Neon.OperationsResponse, global::Neon.BranchResponse, global::Neon.EndpointsResponse>?), TypeInfoPropertyName = "EndpointsResponse_18e24691ef0e4f53")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Neon.AllOf<global::Neon.BranchResponse, global::Neon.EndpointsResponse, global::Neon.OperationsResponse, global::Neon.RolesResponse, global::Neon.DatabasesResponse, global::Neon.ConnectionURIsOptionalResponse>?), TypeInfoPropertyName = "ConnectionURIsOptionalResponse_dba8030245622754")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Neon.BillingAccountState?), TypeInfoPropertyName = "NullableBillingAccountState2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Neon.BillingSubscriptionType?), TypeInfoPropertyName = "NullableBillingSubscriptionType2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Neon.BillingPaymentMethod?), TypeInfoPropertyName = "NullableBillingPaymentMethod2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Neon.MemberRole?), TypeInfoPropertyName = "NullableMemberRole2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Neon.IdentityProviderId?), TypeInfoPropertyName = "NullableIdentityProviderId2")]
@@ -800,6 +802,10 @@ namespace Neon
                     || typeToConvert == typeof(global::Neon.ConsumptionHistoryGranularity)
 
                     || typeToConvert == typeof(global::Neon.ConsumptionHistoryGranularity?)
+
+                    || typeToConvert == typeof(global::Neon.ConsumptionHistoryGroupBy)
+
+                    || typeToConvert == typeof(global::Neon.ConsumptionHistoryGroupBy?)
 
                     || typeToConvert == typeof(global::Neon.ProjectAuditLogLevel)
 
@@ -1132,6 +1138,16 @@ namespace Neon
                 if (typeToConvert == typeof(global::Neon.ConsumptionHistoryGranularity?))
                 {
                     return new global::Neon.JsonConverters.ConsumptionHistoryGranularityNullableJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::Neon.ConsumptionHistoryGroupBy))
+                {
+                    return new global::Neon.JsonConverters.ConsumptionHistoryGroupByJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::Neon.ConsumptionHistoryGroupBy?))
+                {
+                    return new global::Neon.JsonConverters.ConsumptionHistoryGroupByNullableJsonConverter();
                 }
 
                 if (typeToConvert == typeof(global::Neon.ProjectAuditLogLevel))
