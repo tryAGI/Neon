@@ -65,9 +65,14 @@ namespace Neon
         /// Give the window either as `since` — a duration ending at `end_time`, or<br/>
         /// at the current time when `end_time` is omitted — or as an explicit<br/>
         /// `start_time`. Supplying both is rejected.<br/>
-        /// A single response holds at most 1,000 records. When `is_truncated` is<br/>
-        /// `true`, pass the returned `next_cursor` back as `cursor` to fetch the<br/>
-        /// next page, repeating the time range and every filter unchanged.<br/>
+        /// A response can exceed the requested `limit` to keep a timestamp group<br/>
+        /// whole, up to a maximum of 2,000 records. When `next_cursor` is present,<br/>
+        /// pass it back as `cursor` to fetch the next page, repeating the time range<br/>
+        /// and every filter unchanged. A truncated response can have no<br/>
+        /// `next_cursor` when a timestamp group exceeds 2,000 records or a read<br/>
+        /// budget. That cursor sequence then cannot resume the remaining group or<br/>
+        /// later records. A smaller page or time window cannot split records at<br/>
+        /// the same timestamp.<br/>
         /// If no time range is supplied, the query covers the previous hour. The<br/>
         /// maximum supported time range is seven days. `end_time` is exclusive.<br/>
         /// **Note**: This endpoint is currently in Private Beta.
@@ -117,9 +122,14 @@ namespace Neon
         /// Give the window either as `since` — a duration ending at `end_time`, or<br/>
         /// at the current time when `end_time` is omitted — or as an explicit<br/>
         /// `start_time`. Supplying both is rejected.<br/>
-        /// A single response holds at most 1,000 records. When `is_truncated` is<br/>
-        /// `true`, pass the returned `next_cursor` back as `cursor` to fetch the<br/>
-        /// next page, repeating the time range and every filter unchanged.<br/>
+        /// A response can exceed the requested `limit` to keep a timestamp group<br/>
+        /// whole, up to a maximum of 2,000 records. When `next_cursor` is present,<br/>
+        /// pass it back as `cursor` to fetch the next page, repeating the time range<br/>
+        /// and every filter unchanged. A truncated response can have no<br/>
+        /// `next_cursor` when a timestamp group exceeds 2,000 records or a read<br/>
+        /// budget. That cursor sequence then cannot resume the remaining group or<br/>
+        /// later records. A smaller page or time window cannot split records at<br/>
+        /// the same timestamp.<br/>
         /// If no time range is supplied, the query covers the previous hour. The<br/>
         /// maximum supported time range is seven days. `end_time` is exclusive.<br/>
         /// **Note**: This endpoint is currently in Private Beta.
@@ -665,9 +675,14 @@ namespace Neon
         /// Give the window either as `since` — a duration ending at `end_time`, or<br/>
         /// at the current time when `end_time` is omitted — or as an explicit<br/>
         /// `start_time`. Supplying both is rejected.<br/>
-        /// A single response holds at most 1,000 records. When `is_truncated` is<br/>
-        /// `true`, pass the returned `next_cursor` back as `cursor` to fetch the<br/>
-        /// next page, repeating the time range and every filter unchanged.<br/>
+        /// A response can exceed the requested `limit` to keep a timestamp group<br/>
+        /// whole, up to a maximum of 2,000 records. When `next_cursor` is present,<br/>
+        /// pass it back as `cursor` to fetch the next page, repeating the time range<br/>
+        /// and every filter unchanged. A truncated response can have no<br/>
+        /// `next_cursor` when a timestamp group exceeds 2,000 records or a read<br/>
+        /// budget. That cursor sequence then cannot resume the remaining group or<br/>
+        /// later records. A smaller page or time window cannot split records at<br/>
+        /// the same timestamp.<br/>
         /// If no time range is supplied, the query covers the previous hour. The<br/>
         /// maximum supported time range is seven days. `end_time` is exclusive.<br/>
         /// **Note**: This endpoint is currently in Private Beta.
@@ -689,7 +704,9 @@ namespace Neon
         /// Exclusive end of the query window. Defaults to the current time.
         /// </param>
         /// <param name="limit">
-        /// Maximum number of log records to return per page.<br/>
+        /// Requested maximum number of log records per page. A complete<br/>
+        /// timestamp group can cause a response to exceed this value, up to<br/>
+        /// a maximum of 2,000 records.<br/>
         /// Default Value: 100
         /// </param>
         /// <param name="cursor">
@@ -737,14 +754,18 @@ namespace Neon
         /// <param name="logql">
         /// Escape hatch for selections the structured filters cannot express: a<br/>
         /// raw LogQL expression, evaluated against this branch's log stream.<br/>
-        /// Only stream selectors and line filters are accepted — no<br/>
-        /// aggregations and no parser stages. Supplying this alongside any<br/>
-        /// structured filter is rejected with `conflicting_filters` rather than<br/>
-        /// silently ignoring one of them. `limit`, `sort_order`, and the time<br/>
-        /// window still apply.<br/>
-        /// This field passes the underlying query language through to the<br/>
-        /// caller, so unlike the rest of this contract it may change as that<br/>
-        /// backend changes. Prefer the structured filters where they suffice.<br/>
+        /// Supported forms include one stream selector with `=`, `!=`, `=~`,<br/>
+        /// and `!~` matchers, followed by optional line filters using `|=`,<br/>
+        /// `!=`, `|~`, and `!~`. Matcher and filter values must be quoted strings.<br/>
+        /// For example, `{service_name="postgres"} |= "ERROR"` selects matching<br/>
+        /// log lines containing `ERROR`. Parser stages such as `| json` and<br/>
+        /// `| logfmt`, aggregations, formatting stages such as `label_format`,<br/>
+        /// `unwrap`, binary expressions, and multiple stream selectors are not<br/>
+        /// supported. Unsupported expressions return `invalid_logql`.<br/>
+        /// Supplying this alongside any structured filter is rejected with<br/>
+        /// `conflicting_filters`. `limit`, `sort_order`, and the time window<br/>
+        /// still apply. The supported query-language subset may evolve;<br/>
+        /// prefer structured filters where they suffice.<br/>
         /// Example: {entity_type="function"} |~ "(?i)timeout"
         /// </param>
         /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>

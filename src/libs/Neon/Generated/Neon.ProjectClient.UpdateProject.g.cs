@@ -53,7 +53,7 @@ namespace Neon
         /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>
         /// <param name="cancellationToken">The token to cancel the operation with</param>
         /// <exception cref="global::Neon.ApiException"></exception>
-        public async global::System.Threading.Tasks.Task<global::Neon.AllOf<global::Neon.ProjectResponse, global::Neon.OperationsResponse>> UpdateProjectAsync(
+        public async global::System.Threading.Tasks.Task<global::Neon.AllOf<global::Neon.ProjectResponse, global::Neon.OperationsResponse, global::Neon.UpdateProjectResponse2>> UpdateProjectAsync(
             string projectId,
 
             global::Neon.ProjectUpdateRequest request,
@@ -80,7 +80,7 @@ namespace Neon
         /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>
         /// <param name="cancellationToken">The token to cancel the operation with</param>
         /// <exception cref="global::Neon.ApiException"></exception>
-        public async global::System.Threading.Tasks.Task<global::Neon.AutoSDKHttpResponse<global::Neon.AllOf<global::Neon.ProjectResponse, global::Neon.OperationsResponse>>> UpdateProjectAsResponseAsync(
+        public async global::System.Threading.Tasks.Task<global::Neon.AutoSDKHttpResponse<global::Neon.AllOf<global::Neon.ProjectResponse, global::Neon.OperationsResponse, global::Neon.UpdateProjectResponse2>>> UpdateProjectAsResponseAsync(
             string projectId,
 
             global::Neon.ProjectUpdateRequest request,
@@ -407,9 +407,9 @@ namespace Neon
                                 {
                                     __response.EnsureSuccessStatusCode();
 
-                                    var __value = global::Neon.AllOf<global::Neon.ProjectResponse, global::Neon.OperationsResponse>.FromJson(__content, JsonSerializerContext) ??
+                                    var __value = global::Neon.AllOf<global::Neon.ProjectResponse, global::Neon.OperationsResponse, global::Neon.UpdateProjectResponse2>.FromJson(__content, JsonSerializerContext) ??
                                         throw new global::System.InvalidOperationException($"Response deserialization failed for \"{__content}\" ");
-                                    return new global::Neon.AutoSDKHttpResponse<global::Neon.AllOf<global::Neon.ProjectResponse, global::Neon.OperationsResponse>>(
+                                    return new global::Neon.AutoSDKHttpResponse<global::Neon.AllOf<global::Neon.ProjectResponse, global::Neon.OperationsResponse, global::Neon.UpdateProjectResponse2>>(
                                         statusCode: __response.StatusCode,
                                         headers: global::Neon.AutoSDKHttpResponse.CreateHeaders(__response),
                                         requestUri: __response.RequestMessage?.RequestUri,
@@ -439,9 +439,9 @@ namespace Neon
                 #endif
                                     ).ConfigureAwait(false);
 
-                                    var __value = await global::Neon.AllOf<global::Neon.ProjectResponse, global::Neon.OperationsResponse>.FromJsonStreamAsync(__content, JsonSerializerContext).ConfigureAwait(false) ??
+                                    var __value = await global::Neon.AllOf<global::Neon.ProjectResponse, global::Neon.OperationsResponse, global::Neon.UpdateProjectResponse2>.FromJsonStreamAsync(__content, JsonSerializerContext).ConfigureAwait(false) ??
                                         throw new global::System.InvalidOperationException("Response deserialization failed.");
-                                    return new global::Neon.AutoSDKHttpResponse<global::Neon.AllOf<global::Neon.ProjectResponse, global::Neon.OperationsResponse>>(
+                                    return new global::Neon.AutoSDKHttpResponse<global::Neon.AllOf<global::Neon.ProjectResponse, global::Neon.OperationsResponse, global::Neon.UpdateProjectResponse2>>(
                                         statusCode: __response.StatusCode,
                                         headers: global::Neon.AutoSDKHttpResponse.CreateHeaders(__response),
                                         requestUri: __response.RequestMessage?.RequestUri,
@@ -491,7 +491,7 @@ namespace Neon
         /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>
         /// <param name="cancellationToken">The token to cancel the operation with</param>
         /// <exception cref="global::System.InvalidOperationException"></exception>
-        public async global::System.Threading.Tasks.Task<global::Neon.AllOf<global::Neon.ProjectResponse, global::Neon.OperationsResponse>> UpdateProjectAsync(
+        public async global::System.Threading.Tasks.Task<global::Neon.AllOf<global::Neon.ProjectResponse, global::Neon.OperationsResponse, global::Neon.UpdateProjectResponse2>> UpdateProjectAsync(
             string projectId,
             global::Neon.ProjectUpdateRequestProject project,
             global::Neon.AutoSDKRequestOptions? requestOptions = default,

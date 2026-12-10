@@ -9,6 +9,12 @@ namespace Neon
     public sealed partial class ProjectSettingsData
     {
         /// <summary>
+        /// Postgres telemetry preference for the project. Saving this preference in a project update restarts active computes, even when the value is unchanged.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("postgres_telemetry_enabled")]
+        public bool? PostgresTelemetryEnabled { get; set; }
+
+        /// <summary>
         /// Per-project consumption quotas. If a quota is exceeded, all active computes<br/>
         /// are automatically suspended and cannot be started via API calls or incoming connections.<br/>
         /// The exception is `logical_size_bytes`, which is enforced per branch.<br/>
@@ -91,6 +97,9 @@ namespace Neon
         /// <summary>
         /// Initializes a new instance of the <see cref="ProjectSettingsData" /> class.
         /// </summary>
+        /// <param name="postgresTelemetryEnabled">
+        /// Postgres telemetry preference for the project. Saving this preference in a project update restarts active computes, even when the value is unchanged.
+        /// </param>
         /// <param name="quota">
         /// Per-project consumption quotas. If a quota is exceeded, all active computes<br/>
         /// are automatically suspended and cannot be started via API calls or incoming connections.<br/>
@@ -139,6 +148,7 @@ namespace Neon
         [global::System.Diagnostics.CodeAnalysis.SetsRequiredMembers]
 #endif
         public ProjectSettingsData(
+            bool? postgresTelemetryEnabled,
             global::Neon.ProjectQuota? quota,
             global::Neon.AllowedIps? allowedIps,
             bool? enableLogicalReplication,
@@ -149,6 +159,7 @@ namespace Neon
             bool? hipaa,
             global::Neon.PreloadLibraries? preloadLibraries)
         {
+            this.PostgresTelemetryEnabled = postgresTelemetryEnabled;
             this.Quota = quota;
             this.AllowedIps = allowedIps;
             this.EnableLogicalReplication = enableLogicalReplication;
