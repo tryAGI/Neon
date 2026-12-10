@@ -4,7 +4,9 @@
 namespace Neon
 {
     /// <summary>
-    /// Customer-defined OpenTelemetry log and resource attributes.
+    /// Original OpenTelemetry log and resource attributes when available<br/>
+    /// from the backend, preserving their keys and JSON types. Empty when<br/>
+    /// no attributes are available.
     /// </summary>
     public sealed partial class ProjectBranchLogRecordAttributes
     {

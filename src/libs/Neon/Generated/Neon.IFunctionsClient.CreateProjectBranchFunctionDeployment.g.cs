@@ -158,7 +158,14 @@ namespace Neon
         /// default; `neon function deploy --no-bundle` packages a prebuilt<br/>
         /// directory or an entry file named `index.mjs` or `index.js`.
         /// </param>
-        /// <param name="runtime"></param>
+        /// <param name="runtime">
+        /// The function's runtime. Without it, a new function runs on<br/>
+        /// `nodejs24` and an existing one keeps its runtime; a function's<br/>
+        /// runtime never changes, so naming a different one is refused.<br/>
+        /// `python314` runs a Python ASGI app from a bundle the Neon CLI<br/>
+        /// builds. It is available only to accounts it is enabled for;<br/>
+        /// others get HTTP 403.
+        /// </param>
         /// <param name="environment">
         /// Optional JSON object (a string-to-string map) patching the<br/>
         /// deployment's SECRET variables, e.g. {"KEY":"VALUE"}: a non-empty<br/>

@@ -14,7 +14,7 @@ namespace Neon
         /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>
         /// <param name="cancellationToken">The token to cancel the operation with</param>
         /// <exception cref="global::Neon.ApiException"></exception>
-        global::System.Threading.Tasks.Task<global::Neon.AllOf<global::Neon.ProjectResponse, global::Neon.OperationsResponse>> UpdateProjectAsync(
+        global::System.Threading.Tasks.Task<global::Neon.AllOf<global::Neon.ProjectResponse, global::Neon.OperationsResponse, global::Neon.UpdateProjectResponse2>> UpdateProjectAsync(
             string projectId,
 
             global::Neon.ProjectUpdateRequest request,
@@ -30,7 +30,7 @@ namespace Neon
         /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>
         /// <param name="cancellationToken">The token to cancel the operation with</param>
         /// <exception cref="global::Neon.ApiException"></exception>
-        global::System.Threading.Tasks.Task<global::Neon.AutoSDKHttpResponse<global::Neon.AllOf<global::Neon.ProjectResponse, global::Neon.OperationsResponse>>> UpdateProjectAsResponseAsync(
+        global::System.Threading.Tasks.Task<global::Neon.AutoSDKHttpResponse<global::Neon.AllOf<global::Neon.ProjectResponse, global::Neon.OperationsResponse, global::Neon.UpdateProjectResponse2>>> UpdateProjectAsResponseAsync(
             string projectId,
 
             global::Neon.ProjectUpdateRequest request,
@@ -46,7 +46,7 @@ namespace Neon
         /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>
         /// <param name="cancellationToken">The token to cancel the operation with</param>
         /// <exception cref="global::System.InvalidOperationException"></exception>
-        global::System.Threading.Tasks.Task<global::Neon.AllOf<global::Neon.ProjectResponse, global::Neon.OperationsResponse>> UpdateProjectAsync(
+        global::System.Threading.Tasks.Task<global::Neon.AllOf<global::Neon.ProjectResponse, global::Neon.OperationsResponse, global::Neon.UpdateProjectResponse2>> UpdateProjectAsync(
             string projectId,
             global::Neon.ProjectUpdateRequestProject project,
             global::Neon.AutoSDKRequestOptions? requestOptions = default,

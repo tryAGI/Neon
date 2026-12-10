@@ -4,7 +4,10 @@
 namespace Neon
 {
     /// <summary>
-    ///
+    /// The effective LogQL expression must fit within 16,384 bytes after<br/>
+    /// structured filters are compiled, values are quoted, and source exclusions<br/>
+    /// are applied. This applies to raw `logql` and all structured filters,<br/>
+    /// including `body_contains`; larger queries return `invalid_logql`.
     /// </summary>
     public sealed partial class ProjectBranchLogsQueryRequest
     {
@@ -32,7 +35,9 @@ namespace Neon
         public global::System.DateTime? EndTime { get; set; }
 
         /// <summary>
-        /// Maximum number of log records to return per page.<br/>
+        /// Requested maximum number of log records per page. A complete<br/>
+        /// timestamp group can cause a response to exceed this value, up to<br/>
+        /// a maximum of 2,000 records.<br/>
         /// Default Value: 100
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("limit")]
@@ -113,14 +118,18 @@ namespace Neon
         /// <summary>
         /// Escape hatch for selections the structured filters cannot express: a<br/>
         /// raw LogQL expression, evaluated against this branch's log stream.<br/>
-        /// Only stream selectors and line filters are accepted — no<br/>
-        /// aggregations and no parser stages. Supplying this alongside any<br/>
-        /// structured filter is rejected with `conflicting_filters` rather than<br/>
-        /// silently ignoring one of them. `limit`, `sort_order`, and the time<br/>
-        /// window still apply.<br/>
-        /// This field passes the underlying query language through to the<br/>
-        /// caller, so unlike the rest of this contract it may change as that<br/>
-        /// backend changes. Prefer the structured filters where they suffice.<br/>
+        /// Supported forms include one stream selector with `=`, `!=`, `=~`,<br/>
+        /// and `!~` matchers, followed by optional line filters using `|=`,<br/>
+        /// `!=`, `|~`, and `!~`. Matcher and filter values must be quoted strings.<br/>
+        /// For example, `{service_name="postgres"} |= "ERROR"` selects matching<br/>
+        /// log lines containing `ERROR`. Parser stages such as `| json` and<br/>
+        /// `| logfmt`, aggregations, formatting stages such as `label_format`,<br/>
+        /// `unwrap`, binary expressions, and multiple stream selectors are not<br/>
+        /// supported. Unsupported expressions return `invalid_logql`.<br/>
+        /// Supplying this alongside any structured filter is rejected with<br/>
+        /// `conflicting_filters`. `limit`, `sort_order`, and the time window<br/>
+        /// still apply. The supported query-language subset may evolve;<br/>
+        /// prefer structured filters where they suffice.<br/>
         /// Example: {entity_type="function"} |~ "(?i)timeout"
         /// </summary>
         /// <example>{entity_type="function"} |~ "(?i)timeout"</example>
@@ -151,7 +160,9 @@ namespace Neon
         /// Exclusive end of the query window. Defaults to the current time.
         /// </param>
         /// <param name="limit">
-        /// Maximum number of log records to return per page.<br/>
+        /// Requested maximum number of log records per page. A complete<br/>
+        /// timestamp group can cause a response to exceed this value, up to<br/>
+        /// a maximum of 2,000 records.<br/>
         /// Default Value: 100
         /// </param>
         /// <param name="cursor">
@@ -199,14 +210,18 @@ namespace Neon
         /// <param name="logql">
         /// Escape hatch for selections the structured filters cannot express: a<br/>
         /// raw LogQL expression, evaluated against this branch's log stream.<br/>
-        /// Only stream selectors and line filters are accepted — no<br/>
-        /// aggregations and no parser stages. Supplying this alongside any<br/>
-        /// structured filter is rejected with `conflicting_filters` rather than<br/>
-        /// silently ignoring one of them. `limit`, `sort_order`, and the time<br/>
-        /// window still apply.<br/>
-        /// This field passes the underlying query language through to the<br/>
-        /// caller, so unlike the rest of this contract it may change as that<br/>
-        /// backend changes. Prefer the structured filters where they suffice.<br/>
+        /// Supported forms include one stream selector with `=`, `!=`, `=~`,<br/>
+        /// and `!~` matchers, followed by optional line filters using `|=`,<br/>
+        /// `!=`, `|~`, and `!~`. Matcher and filter values must be quoted strings.<br/>
+        /// For example, `{service_name="postgres"} |= "ERROR"` selects matching<br/>
+        /// log lines containing `ERROR`. Parser stages such as `| json` and<br/>
+        /// `| logfmt`, aggregations, formatting stages such as `label_format`,<br/>
+        /// `unwrap`, binary expressions, and multiple stream selectors are not<br/>
+        /// supported. Unsupported expressions return `invalid_logql`.<br/>
+        /// Supplying this alongside any structured filter is rejected with<br/>
+        /// `conflicting_filters`. `limit`, `sort_order`, and the time window<br/>
+        /// still apply. The supported query-language subset may evolve;<br/>
+        /// prefer structured filters where they suffice.<br/>
         /// Example: {entity_type="function"} |~ "(?i)timeout"
         /// </param>
 #if NET7_0_OR_GREATER

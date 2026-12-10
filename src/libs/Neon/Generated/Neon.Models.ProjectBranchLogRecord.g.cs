@@ -53,7 +53,7 @@ namespace Neon
         public string? ScopeName { get; set; }
 
         /// <summary>
-        /// The numeric OpenTelemetry severity.
+        /// The numeric OpenTelemetry severity, when valid and available from the backend.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("severity_number")]
         public int? SeverityNumber { get; set; }
@@ -77,7 +77,9 @@ namespace Neon
         public string? SpanId { get; set; }
 
         /// <summary>
-        /// Customer-defined OpenTelemetry log and resource attributes.
+        /// Original OpenTelemetry log and resource attributes when available<br/>
+        /// from the backend, preserving their keys and JSON types. Empty when<br/>
+        /// no attributes are available.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("attributes")]
         [global::System.Text.Json.Serialization.JsonRequired]
@@ -104,7 +106,9 @@ namespace Neon
         /// `{"bytes":1024,"operation":"GET","object_key":"a/b.png"}`.
         /// </param>
         /// <param name="attributes">
-        /// Customer-defined OpenTelemetry log and resource attributes.
+        /// Original OpenTelemetry log and resource attributes when available<br/>
+        /// from the backend, preserving their keys and JSON types. Empty when<br/>
+        /// no attributes are available.
         /// </param>
         /// <param name="source">
         /// The Neon service that emitted the log record.
@@ -119,7 +123,7 @@ namespace Neon
         /// The OpenTelemetry instrumentation scope name.
         /// </param>
         /// <param name="severityNumber">
-        /// The numeric OpenTelemetry severity.
+        /// The numeric OpenTelemetry severity, when valid and available from the backend.
         /// </param>
         /// <param name="severityText">
         /// The original OpenTelemetry severity text.
