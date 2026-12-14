@@ -78,6 +78,9 @@ namespace Neon
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Neon.Role))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Neon.RoleCreateRequest))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Neon.RoleCreateRequestRole))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Neon.RoleUpdateRequest))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Neon.RoleUpdateRequestRole))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Neon.RoleUpdateRequestRoleType), TypeInfoPropertyName = "RoleUpdateRequestRoleType2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Neon.RoleResponse))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Neon.RolesResponse))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.IList<global::Neon.Role>))]
@@ -129,6 +132,7 @@ namespace Neon
     #pragma warning disable CS0618 // This registration names a deprecated API model.
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Neon.EndpointPoolerMode?), TypeInfoPropertyName = "NullableEndpointPoolerMode2")]
     #pragma warning restore CS0618
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Neon.RoleUpdateRequestRoleType?), TypeInfoPropertyName = "NullableRoleUpdateRequestRoleType2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Neon.BranchOperations?), TypeInfoPropertyName = "NullableBranchOperations2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Neon.DatabaseOperations?), TypeInfoPropertyName = "NullableDatabaseOperations2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Neon.RoleOperations?), TypeInfoPropertyName = "NullableRoleOperations2")]
@@ -252,6 +256,10 @@ namespace Neon
 
                     || typeToConvert == typeof(global::Neon.EndpointPoolerMode?)
 
+                    || typeToConvert == typeof(global::Neon.RoleUpdateRequestRoleType)
+
+                    || typeToConvert == typeof(global::Neon.RoleUpdateRequestRoleType?)
+
                     || typeToConvert == typeof(global::Neon.ListProjectBranchesSortBy)
 
                     || typeToConvert == typeof(global::Neon.ListProjectBranchesSortBy?)
@@ -323,6 +331,16 @@ namespace Neon
                 if (typeToConvert == typeof(global::Neon.EndpointPoolerMode?))
                 {
                     return new global::Neon.JsonConverters.EndpointPoolerModeNullableJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::Neon.RoleUpdateRequestRoleType))
+                {
+                    return new global::Neon.JsonConverters.RoleUpdateRequestRoleTypeJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::Neon.RoleUpdateRequestRoleType?))
+                {
+                    return new global::Neon.JsonConverters.RoleUpdateRequestRoleTypeNullableJsonConverter();
                 }
 
                 if (typeToConvert == typeof(global::Neon.ListProjectBranchesSortBy))
