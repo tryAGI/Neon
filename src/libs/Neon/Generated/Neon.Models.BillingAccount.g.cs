@@ -134,10 +134,9 @@ namespace Neon
         public global::Neon.PlanDetails? PlanDetails { get; set; }
 
         /// <summary>
-        /// Monthly spending notification threshold in cents, on Launch and<br/>
-        /// Scale plans. When set, Neon sends email notifications at 80% and<br/>
-        /// 100% of this threshold; computes are not suspended. `null` means no<br/>
-        /// threshold is configured.
+        /// Monthly spending limit in cents for non-free plans. When set,<br/>
+        /// notifications are sent at 80% and 100% of this limit. `null`<br/>
+        /// means no limit is configured. Service suspension follows the saved spending limit setting.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("spending_limit_cents")]
         public long? SpendingLimitCents { get; set; }
@@ -203,10 +202,9 @@ namespace Neon
         /// </param>
         /// <param name="planDetails"></param>
         /// <param name="spendingLimitCents">
-        /// Monthly spending notification threshold in cents, on Launch and<br/>
-        /// Scale plans. When set, Neon sends email notifications at 80% and<br/>
-        /// 100% of this threshold; computes are not suspended. `null` means no<br/>
-        /// threshold is configured.
+        /// Monthly spending limit in cents for non-free plans. When set,<br/>
+        /// notifications are sent at 80% and 100% of this limit. `null`<br/>
+        /// means no limit is configured. Service suspension follows the saved spending limit setting.
         /// </param>
 #if NET7_0_OR_GREATER
         [global::System.Diagnostics.CodeAnalysis.SetsRequiredMembers]

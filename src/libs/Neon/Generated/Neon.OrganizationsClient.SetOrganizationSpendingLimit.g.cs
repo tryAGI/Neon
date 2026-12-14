@@ -45,11 +45,20 @@ namespace Neon
 
         /// <summary>
         /// Set organization spending notification threshold<br/>
-        /// Sets a monthly spending notification threshold for the organization, in cents.<br/>
-        /// Neon emails organization admins when monthly charges reach 80% and 100% of the threshold.<br/>
-        /// The threshold is an alert only: computes keep running when it's reached.<br/>
-        /// To remove the threshold, send a DELETE request to this endpoint.<br/>
-        /// Available to organization admins on Launch and Scale plans only. Other plans return `422`.<br/>
+        /// Sets the monthly spending limit for the specified organization.<br/>
+        /// To remove a previously configured limit, send a DELETE request to this endpoint.<br/>
+        /// When a limit is configured, email notifications are sent at 80% and 100% of the limit.<br/>
+        /// New limits default to suspension when service suspension is available for the organization.<br/>
+        /// Set `spending_limit_enabled` to false to create a notification-only limit.<br/>
+        /// When `spending_limit_enabled` is true, reaching the observed current-invoice limit suspends eligible services.<br/>
+        /// Amount-only updates to existing limits preserve the current enforcement setting.<br/>
+        /// Configuration is saved even before current-invoice usage is available. An enabled limit<br/>
+        /// awaiting evaluation returns null usage and observation time, with status and enforcement_status<br/>
+        /// pending. An existing unexpired restriction continues to report reached until a valid decision<br/>
+        /// clears it or it expires; increases and disables can recover without a fresh observation.<br/>
+        /// Available to organization admins on Launch V3 and Scale V3. Other paid plans require<br/>
+        /// the organization spending-limit rollout. Free plans and paid plans outside their<br/>
+        /// required rollout return `422`.<br/>
         /// See [Spending notifications](https://neon.com/docs/introduction/spending-notifications).
         /// </summary>
         /// <param name="orgId"></param>
@@ -76,11 +85,20 @@ namespace Neon
         }
         /// <summary>
         /// Set organization spending notification threshold<br/>
-        /// Sets a monthly spending notification threshold for the organization, in cents.<br/>
-        /// Neon emails organization admins when monthly charges reach 80% and 100% of the threshold.<br/>
-        /// The threshold is an alert only: computes keep running when it's reached.<br/>
-        /// To remove the threshold, send a DELETE request to this endpoint.<br/>
-        /// Available to organization admins on Launch and Scale plans only. Other plans return `422`.<br/>
+        /// Sets the monthly spending limit for the specified organization.<br/>
+        /// To remove a previously configured limit, send a DELETE request to this endpoint.<br/>
+        /// When a limit is configured, email notifications are sent at 80% and 100% of the limit.<br/>
+        /// New limits default to suspension when service suspension is available for the organization.<br/>
+        /// Set `spending_limit_enabled` to false to create a notification-only limit.<br/>
+        /// When `spending_limit_enabled` is true, reaching the observed current-invoice limit suspends eligible services.<br/>
+        /// Amount-only updates to existing limits preserve the current enforcement setting.<br/>
+        /// Configuration is saved even before current-invoice usage is available. An enabled limit<br/>
+        /// awaiting evaluation returns null usage and observation time, with status and enforcement_status<br/>
+        /// pending. An existing unexpired restriction continues to report reached until a valid decision<br/>
+        /// clears it or it expires; increases and disables can recover without a fresh observation.<br/>
+        /// Available to organization admins on Launch V3 and Scale V3. Other paid plans require<br/>
+        /// the organization spending-limit rollout. Free plans and paid plans outside their<br/>
+        /// required rollout return `422`.<br/>
         /// See [Spending notifications](https://neon.com/docs/introduction/spending-notifications).
         /// </summary>
         /// <param name="orgId"></param>
@@ -356,7 +374,7 @@ namespace Neon
                                 retryReason: global::System.String.Empty,
                                 cancellationToken: __effectiveCancellationToken)).ConfigureAwait(false);
                 }
-                            // General Error.  The request may or may not be safe to retry, depending on the HTTP method, response status code, and whether a response was received.  - If no response is returned from the API, a network error or timeout likely occurred. - In some cases, the request may have reached the server and been successfully processed, but the response failed to reach the client. As a result, retrying non-idempotent requests can lead to unintended results.  The following HTTP methods are considered non-idempotent: `POST`, `PATCH`, `DELETE`, and `PUT`. Retrying these methods is generally **not safe**. The following methods are considered idempotent: `GET`, `HEAD`, and `OPTIONS`. Retrying these methods is **safe** in the event of a network error or timeout.  Any request that returns a `503 Service Unavailable` response is always safe to retry.  Any request that returns a `423 Locked` response is safe to retry. `423 Locked` indicates that the resource is temporarily locked, for example, due to another operation in progress.
+                            // General Error.  HTTP `403` uses this shared envelope. Spending-limit denials return `code: SPENDING_LIMIT_EXCEEDED`; raise or disable the limit before retrying. Non-admin spending-limit writes return `code: INSUFFICIENT_ORG_PERMISSIONS`. Billing settings and recovery operations remain available during suspension.  The request may or may not be safe to retry, depending on the HTTP method, response status code, and whether a response was received.  - If no response is returned from the API, a network error or timeout likely occurred. - In some cases, the request may have reached the server and been successfully processed, but the response failed to reach the client. As a result, retrying non-idempotent requests can lead to unintended results.  The following HTTP methods are considered non-idempotent: `POST`, `PATCH`, `DELETE`, and `PUT`. Retrying these methods is generally **not safe**. The following methods are considered idempotent: `GET`, `HEAD`, and `OPTIONS`. Retrying these methods is **safe** in the event of a network error or timeout.  Any request that returns a `503 Service Unavailable` response is always safe to retry.  Any request that returns a `423 Locked` response is safe to retry. `423 Locked` indicates that the resource is temporarily locked, for example, due to another operation in progress.
                             if (!__response.IsSuccessStatusCode)
                             {
                                 string? __content_default = null;
@@ -491,22 +509,37 @@ namespace Neon
         }
         /// <summary>
         /// Set organization spending notification threshold<br/>
-        /// Sets a monthly spending notification threshold for the organization, in cents.<br/>
-        /// Neon emails organization admins when monthly charges reach 80% and 100% of the threshold.<br/>
-        /// The threshold is an alert only: computes keep running when it's reached.<br/>
-        /// To remove the threshold, send a DELETE request to this endpoint.<br/>
-        /// Available to organization admins on Launch and Scale plans only. Other plans return `422`.<br/>
+        /// Sets the monthly spending limit for the specified organization.<br/>
+        /// To remove a previously configured limit, send a DELETE request to this endpoint.<br/>
+        /// When a limit is configured, email notifications are sent at 80% and 100% of the limit.<br/>
+        /// New limits default to suspension when service suspension is available for the organization.<br/>
+        /// Set `spending_limit_enabled` to false to create a notification-only limit.<br/>
+        /// When `spending_limit_enabled` is true, reaching the observed current-invoice limit suspends eligible services.<br/>
+        /// Amount-only updates to existing limits preserve the current enforcement setting.<br/>
+        /// Configuration is saved even before current-invoice usage is available. An enabled limit<br/>
+        /// awaiting evaluation returns null usage and observation time, with status and enforcement_status<br/>
+        /// pending. An existing unexpired restriction continues to report reached until a valid decision<br/>
+        /// clears it or it expires; increases and disables can recover without a fresh observation.<br/>
+        /// Available to organization admins on Launch V3 and Scale V3. Other paid plans require<br/>
+        /// the organization spending-limit rollout. Free plans and paid plans outside their<br/>
+        /// required rollout return `422`.<br/>
         /// See [Spending notifications](https://neon.com/docs/introduction/spending-notifications).
         /// </summary>
         /// <param name="orgId"></param>
         /// <param name="spendingLimitCents">
-        /// Monthly spending notification threshold in cents. Must be positive.<br/>
-        /// To remove a previously configured threshold, send a DELETE request<br/>
-        /// to the spending_limit endpoint — `0` and `null` are rejected here.<br/>
-        /// The threshold is alert-only: notifications are sent at 80% and 100%,<br/>
-        /// but computes are not suspended. Setting a threshold below the<br/>
-        /// period's already-accrued spend is permitted and triggers the<br/>
-        /// over-limit notification on the next worker run.
+        /// Monthly spending limit in cents. Must be positive. To remove a<br/>
+        /// previously configured limit, send a DELETE request to the<br/>
+        /// spending_limit endpoint — `0` and `null` are rejected here.<br/>
+        /// Notifications fire at 80% and 100%. New limits default to suspension<br/>
+        /// when service suspension is available for the organization. Amount-only<br/>
+        /// updates to existing limits preserve the current enforcement setting.
+        /// </param>
+        /// <param name="spendingLimitEnabled">
+        /// Suspend eligible services when observed current-invoice usage reaches<br/>
+        /// this amount. Omission defaults to true for new limits when service suspension<br/>
+        /// is available, and preserves the saved setting for existing limits.<br/>
+        /// False disables suspension while retaining spending notifications.<br/>
+        /// Monitoring can lag usage by 1-2 hours and storage charges continue.
         /// </param>
         /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>
         /// <param name="cancellationToken">The token to cancel the operation with</param>
@@ -514,12 +547,14 @@ namespace Neon
         public async global::System.Threading.Tasks.Task<global::Neon.SpendingLimitResponse> SetOrganizationSpendingLimitAsync(
             string orgId,
             long spendingLimitCents,
+            bool? spendingLimitEnabled = default,
             global::Neon.AutoSDKRequestOptions? requestOptions = default,
             global::System.Threading.CancellationToken cancellationToken = default)
         {
             var __request = new global::Neon.SpendingLimitUpdateRequest
             {
                 SpendingLimitCents = spendingLimitCents,
+                SpendingLimitEnabled = spendingLimitEnabled,
             };
 
             return await SetOrganizationSpendingLimitAsync(

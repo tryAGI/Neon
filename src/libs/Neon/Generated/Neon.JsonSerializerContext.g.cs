@@ -191,6 +191,9 @@ namespace Neon
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Neon.Role))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Neon.RoleCreateRequest))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Neon.RoleCreateRequestRole))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Neon.RoleUpdateRequest))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Neon.RoleUpdateRequestRole))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Neon.RoleUpdateRequestRoleType), TypeInfoPropertyName = "RoleUpdateRequestRoleType2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Neon.RoleResponse))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Neon.JWKSResponse))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Neon.RolesResponse))]
@@ -204,6 +207,8 @@ namespace Neon
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Neon.BillingSubscriptionType), TypeInfoPropertyName = "BillingSubscriptionType2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Neon.BillingPaymentMethod), TypeInfoPropertyName = "BillingPaymentMethod2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Neon.SpendingLimitUpdateRequest))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Neon.SpendingLimitStatus), TypeInfoPropertyName = "SpendingLimitStatus2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Neon.SpendingLimitEnforcementStatus), TypeInfoPropertyName = "SpendingLimitEnforcementStatus2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Neon.SpendingLimitResponse))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Neon.Database))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Neon.DatabaseCreateRequest))]
@@ -508,13 +513,6 @@ namespace Neon
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Neon.ConsumptionHistoryGranularity?), TypeInfoPropertyName = "NullableConsumptionHistoryGranularity2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Neon.ConsumptionHistoryGroupBy?), TypeInfoPropertyName = "NullableConsumptionHistoryGroupBy2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Neon.BranchRecoveryInfoDeletionMethod?), TypeInfoPropertyName = "NullableBranchRecoveryInfoDeletionMethod2")]
-    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Neon.EndpointType?), TypeInfoPropertyName = "NullableEndpointType2")]
-    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Neon.BranchAnonymizedCreateRequest?), TypeInfoPropertyName = "NullableBranchAnonymizedCreateRequest2")]
-    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Neon.EndpointState?), TypeInfoPropertyName = "NullableEndpointState2")]
-    #pragma warning disable CS0618 // This registration names a deprecated API model.
-    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Neon.EndpointPoolerMode?), TypeInfoPropertyName = "NullableEndpointPoolerMode2")]
-    #pragma warning restore CS0618
-    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Neon.VPCEndpointWithRegion?), TypeInfoPropertyName = "NullableVPCEndpointWithRegion2")]
     internal sealed partial class SourceGenerationContextChunk0 : global::System.Text.Json.Serialization.JsonSerializerContext
     {
     }
@@ -528,10 +526,20 @@ namespace Neon
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Neon.AllOf<global::Neon.ProjectResponse, global::Neon.ConnectionURIsResponse, global::Neon.RolesResponse, global::Neon.DatabasesResponse, global::Neon.OperationsResponse, global::Neon.BranchResponse, global::Neon.EndpointsResponse>), TypeInfoPropertyName = "EndpointsResponse_94af327886d2127e")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Neon.AllOf<global::Neon.ProjectResponse, global::Neon.ConnectionURIsResponse, global::Neon.RolesResponse, global::Neon.DatabasesResponse, global::Neon.OperationsResponse, global::Neon.BranchResponse, global::Neon.EndpointsResponse>?), TypeInfoPropertyName = "EndpointsResponse_18e24691ef0e4f53")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Neon.AllOf<global::Neon.BranchResponse, global::Neon.EndpointsResponse, global::Neon.OperationsResponse, global::Neon.RolesResponse, global::Neon.DatabasesResponse, global::Neon.ConnectionURIsOptionalResponse>?), TypeInfoPropertyName = "ConnectionURIsOptionalResponse_dba8030245622754")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Neon.EndpointType?), TypeInfoPropertyName = "NullableEndpointType2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Neon.BranchAnonymizedCreateRequest?), TypeInfoPropertyName = "NullableBranchAnonymizedCreateRequest2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Neon.EndpointState?), TypeInfoPropertyName = "NullableEndpointState2")]
+    #pragma warning disable CS0618 // This registration names a deprecated API model.
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Neon.EndpointPoolerMode?), TypeInfoPropertyName = "NullableEndpointPoolerMode2")]
+    #pragma warning restore CS0618
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Neon.VPCEndpointWithRegion?), TypeInfoPropertyName = "NullableVPCEndpointWithRegion2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Neon.RoleUpdateRequestRoleType?), TypeInfoPropertyName = "NullableRoleUpdateRequestRoleType2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Neon.PaymentSourceBankCardBrand?), TypeInfoPropertyName = "NullablePaymentSourceBankCardBrand2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Neon.BillingAccountState?), TypeInfoPropertyName = "NullableBillingAccountState2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Neon.BillingSubscriptionType?), TypeInfoPropertyName = "NullableBillingSubscriptionType2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Neon.BillingPaymentMethod?), TypeInfoPropertyName = "NullableBillingPaymentMethod2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Neon.SpendingLimitStatus?), TypeInfoPropertyName = "NullableSpendingLimitStatus2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Neon.SpendingLimitEnforcementStatus?), TypeInfoPropertyName = "NullableSpendingLimitEnforcementStatus2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Neon.MemberRole?), TypeInfoPropertyName = "NullableMemberRole2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Neon.IdentityProviderId?), TypeInfoPropertyName = "NullableIdentityProviderId2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Neon.AuthDetailsResponseAuthMethod?), TypeInfoPropertyName = "NullableAuthDetailsResponseAuthMethod2")]
@@ -828,9 +836,21 @@ namespace Neon
 
                     || typeToConvert == typeof(global::Neon.EndpointPoolerMode?)
 
+                    || typeToConvert == typeof(global::Neon.RoleUpdateRequestRoleType)
+
+                    || typeToConvert == typeof(global::Neon.RoleUpdateRequestRoleType?)
+
                     || typeToConvert == typeof(global::Neon.PaymentSourceBankCardBrand)
 
                     || typeToConvert == typeof(global::Neon.PaymentSourceBankCardBrand?)
+
+                    || typeToConvert == typeof(global::Neon.SpendingLimitStatus)
+
+                    || typeToConvert == typeof(global::Neon.SpendingLimitStatus?)
+
+                    || typeToConvert == typeof(global::Neon.SpendingLimitEnforcementStatus)
+
+                    || typeToConvert == typeof(global::Neon.SpendingLimitEnforcementStatus?)
 
                     || typeToConvert == typeof(global::Neon.BillingAccountState)
 
@@ -1201,6 +1221,16 @@ namespace Neon
                     return new global::Neon.JsonConverters.EndpointPoolerModeNullableJsonConverter();
                 }
 
+                if (typeToConvert == typeof(global::Neon.RoleUpdateRequestRoleType))
+                {
+                    return new global::Neon.JsonConverters.RoleUpdateRequestRoleTypeJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::Neon.RoleUpdateRequestRoleType?))
+                {
+                    return new global::Neon.JsonConverters.RoleUpdateRequestRoleTypeNullableJsonConverter();
+                }
+
                 if (typeToConvert == typeof(global::Neon.PaymentSourceBankCardBrand))
                 {
                     return new global::Neon.JsonConverters.PaymentSourceBankCardBrandJsonConverter();
@@ -1209,6 +1239,26 @@ namespace Neon
                 if (typeToConvert == typeof(global::Neon.PaymentSourceBankCardBrand?))
                 {
                     return new global::Neon.JsonConverters.PaymentSourceBankCardBrandNullableJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::Neon.SpendingLimitStatus))
+                {
+                    return new global::Neon.JsonConverters.SpendingLimitStatusJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::Neon.SpendingLimitStatus?))
+                {
+                    return new global::Neon.JsonConverters.SpendingLimitStatusNullableJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::Neon.SpendingLimitEnforcementStatus))
+                {
+                    return new global::Neon.JsonConverters.SpendingLimitEnforcementStatusJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::Neon.SpendingLimitEnforcementStatus?))
+                {
+                    return new global::Neon.JsonConverters.SpendingLimitEnforcementStatusNullableJsonConverter();
                 }
 
                 if (typeToConvert == typeof(global::Neon.BillingAccountState))

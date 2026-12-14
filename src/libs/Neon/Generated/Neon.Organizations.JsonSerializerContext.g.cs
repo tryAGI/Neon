@@ -48,6 +48,8 @@ namespace Neon
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Neon.VPCEndpointDetails))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Neon.VPCEndpointAssignment))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Neon.SpendingLimitUpdateRequest))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Neon.SpendingLimitStatus), TypeInfoPropertyName = "SpendingLimitStatus2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Neon.SpendingLimitEnforcementStatus), TypeInfoPropertyName = "SpendingLimitEnforcementStatus2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Neon.SpendingLimitResponse))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Neon.Invitation))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Neon.MemberRole), TypeInfoPropertyName = "MemberRole2")]
@@ -88,6 +90,8 @@ namespace Neon
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Neon.OrgApiKeyRevokeResponse?), TypeInfoPropertyName = "NullableOrgApiKeyRevokeResponse2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Neon.OrgApiKeysListResponseItem?), TypeInfoPropertyName = "NullableOrgApiKeysListResponseItem2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Neon.VPCEndpointWithRegion?), TypeInfoPropertyName = "NullableVPCEndpointWithRegion2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Neon.SpendingLimitStatus?), TypeInfoPropertyName = "NullableSpendingLimitStatus2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Neon.SpendingLimitEnforcementStatus?), TypeInfoPropertyName = "NullableSpendingLimitEnforcementStatus2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Neon.MemberRole?), TypeInfoPropertyName = "NullableMemberRole2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Neon.GetOrganizationMembersSortBy?), TypeInfoPropertyName = "NullableGetOrganizationMembersSortBy2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Neon.GetOrganizationMembersSortOrder?), TypeInfoPropertyName = "NullableGetOrganizationMembersSortOrder2")]
@@ -177,7 +181,15 @@ namespace Neon
             public override bool CanConvert(global::System.Type typeToConvert)
             {
                 return
-                    typeToConvert == typeof(global::Neon.MemberRole)
+                    typeToConvert == typeof(global::Neon.SpendingLimitStatus)
+
+                    || typeToConvert == typeof(global::Neon.SpendingLimitStatus?)
+
+                    || typeToConvert == typeof(global::Neon.SpendingLimitEnforcementStatus)
+
+                    || typeToConvert == typeof(global::Neon.SpendingLimitEnforcementStatus?)
+
+                    || typeToConvert == typeof(global::Neon.MemberRole)
 
                     || typeToConvert == typeof(global::Neon.MemberRole?)
 
@@ -194,6 +206,26 @@ namespace Neon
                 global::System.Type typeToConvert,
                 global::System.Text.Json.JsonSerializerOptions options)
             {
+                if (typeToConvert == typeof(global::Neon.SpendingLimitStatus))
+                {
+                    return new global::Neon.JsonConverters.SpendingLimitStatusJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::Neon.SpendingLimitStatus?))
+                {
+                    return new global::Neon.JsonConverters.SpendingLimitStatusNullableJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::Neon.SpendingLimitEnforcementStatus))
+                {
+                    return new global::Neon.JsonConverters.SpendingLimitEnforcementStatusJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::Neon.SpendingLimitEnforcementStatus?))
+                {
+                    return new global::Neon.JsonConverters.SpendingLimitEnforcementStatusNullableJsonConverter();
+                }
+
                 if (typeToConvert == typeof(global::Neon.MemberRole))
                 {
                     return new global::Neon.JsonConverters.MemberRoleJsonConverter();
