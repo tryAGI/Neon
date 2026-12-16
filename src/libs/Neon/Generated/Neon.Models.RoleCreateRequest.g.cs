@@ -9,7 +9,8 @@ namespace Neon
     public sealed partial class RoleCreateRequest
     {
         /// <summary>
-        /// Properties of the role to create.
+        /// Properties of the role to create. Omitted membership_roles defaults to<br/>
+        /// ["neon_superuser"]. To set attributes, explicitly send membership_roles: [].
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("role")]
         [global::System.Text.Json.Serialization.JsonRequired]
@@ -25,7 +26,8 @@ namespace Neon
         /// Initializes a new instance of the <see cref="RoleCreateRequest" /> class.
         /// </summary>
         /// <param name="role">
-        /// Properties of the role to create.
+        /// Properties of the role to create. Omitted membership_roles defaults to<br/>
+        /// ["neon_superuser"]. To set attributes, explicitly send membership_roles: [].
         /// </param>
 #if NET7_0_OR_GREATER
         [global::System.Diagnostics.CodeAnalysis.SetsRequiredMembers]

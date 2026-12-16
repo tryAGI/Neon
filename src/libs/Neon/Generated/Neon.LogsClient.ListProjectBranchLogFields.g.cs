@@ -45,11 +45,19 @@ namespace Neon
 
         /// <summary>
         /// List branch log fields<br/>
-        /// Lists the low-cardinality log fields observed on this branch whose<br/>
-        /// distinct values can be discovered with the log field-values endpoint.<br/>
-        /// The set is computed per branch and grows as new fields are observed, so<br/>
-        /// treat it as data rather than a fixed list: discover a field here, then<br/>
-        /// pass it as `field_name` to the field-values endpoint.<br/>
+        /// The `fields` array currently contains `service_name`, `severity_text`,<br/>
+        /// `scope_name`, and `entity_type`, matching the names returned by the<br/>
+        /// Console telemetry Loki route<br/>
+        /// `GET /telemetry/v1/projects/{project_id}/branches/{branch_id}/loki/api/v1/labels`.<br/>
+        /// Read `fields` in this response to discover names available for value<br/>
+        /// lookup; it does not list every stored log attribute.<br/>
+        /// For Loki's `status`/`data` response shape, use the telemetry route<br/>
+        /// `GET /telemetry/v1/projects/{project_id}/branches/{branch_id}/loki/api/v1/label/{name}/values`.<br/>
+        /// The API v2 field-values route returns `values` and `is_truncated`; Loki<br/>
+        /// returns `data` and may include `warnings` when results are capped. Neither<br/>
+        /// route has cursor pagination. API v2 returns `unknown_field` for an<br/>
+        /// unadvertised name; Loki returns an empty `data` list for an unsupported<br/>
+        /// label name.<br/>
         /// **Note**: This endpoint is currently in Private Beta.
         /// </summary>
         /// <param name="projectId"></param>
@@ -74,11 +82,19 @@ namespace Neon
         }
         /// <summary>
         /// List branch log fields<br/>
-        /// Lists the low-cardinality log fields observed on this branch whose<br/>
-        /// distinct values can be discovered with the log field-values endpoint.<br/>
-        /// The set is computed per branch and grows as new fields are observed, so<br/>
-        /// treat it as data rather than a fixed list: discover a field here, then<br/>
-        /// pass it as `field_name` to the field-values endpoint.<br/>
+        /// The `fields` array currently contains `service_name`, `severity_text`,<br/>
+        /// `scope_name`, and `entity_type`, matching the names returned by the<br/>
+        /// Console telemetry Loki route<br/>
+        /// `GET /telemetry/v1/projects/{project_id}/branches/{branch_id}/loki/api/v1/labels`.<br/>
+        /// Read `fields` in this response to discover names available for value<br/>
+        /// lookup; it does not list every stored log attribute.<br/>
+        /// For Loki's `status`/`data` response shape, use the telemetry route<br/>
+        /// `GET /telemetry/v1/projects/{project_id}/branches/{branch_id}/loki/api/v1/label/{name}/values`.<br/>
+        /// The API v2 field-values route returns `values` and `is_truncated`; Loki<br/>
+        /// returns `data` and may include `warnings` when results are capped. Neither<br/>
+        /// route has cursor pagination. API v2 returns `unknown_field` for an<br/>
+        /// unadvertised name; Loki returns an empty `data` list for an unsupported<br/>
+        /// label name.<br/>
         /// **Note**: This endpoint is currently in Private Beta.
         /// </summary>
         /// <param name="projectId"></param>

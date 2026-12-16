@@ -31,6 +31,12 @@ namespace Neon
         public required int MemoryMib { get; set; }
 
         /// <summary>
+        /// The ceiling set for this deployment, the most WebSocket connections one instance holds at once. Absent means Neon's default applies.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("concurrency")]
+        public int? Concurrency { get; set; }
+
+        /// <summary>
         ///
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("runtime")]
@@ -98,6 +104,9 @@ namespace Neon
         /// <param name="memoryMib"></param>
         /// <param name="runtime"></param>
         /// <param name="createdAt"></param>
+        /// <param name="concurrency">
+        /// The ceiling set for this deployment, the most WebSocket connections one instance holds at once. Absent means Neon's default applies.
+        /// </param>
         /// <param name="environment">
         /// The NAMES of ALL the deployment's environment variables, secrets<br/>
         /// and config alike, sorted. Omitted when there are none. `secrets`<br/>
@@ -131,6 +140,7 @@ namespace Neon
             int memoryMib,
             string runtime,
             string createdAt,
+            int? concurrency,
             global::System.Collections.Generic.IList<string>? environment,
             global::System.Collections.Generic.IList<string>? secrets,
             global::System.Collections.Generic.Dictionary<string, string>? config,
@@ -139,6 +149,7 @@ namespace Neon
             this.Id = id;
             this.Status = status;
             this.MemoryMib = memoryMib;
+            this.Concurrency = concurrency;
             this.Runtime = runtime ?? throw new global::System.ArgumentNullException(nameof(runtime));
             this.CreatedAt = createdAt ?? throw new global::System.ArgumentNullException(nameof(createdAt));
             this.Environment = environment;

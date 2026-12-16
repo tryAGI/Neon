@@ -189,6 +189,9 @@ namespace Neon
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Neon.Realtime))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Neon.RealtimeSecret))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Neon.Role))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Neon.RoleAttributes))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.IList<global::Neon.RoleMembershipRequestItem>))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Neon.RoleMembershipRequestItem), TypeInfoPropertyName = "RoleMembershipRequestItem2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Neon.RoleCreateRequest))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Neon.RoleCreateRequestRole))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Neon.RoleUpdateRequest))]
@@ -510,9 +513,6 @@ namespace Neon
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Neon.ProjectMemberGrantSource?), TypeInfoPropertyName = "NullableProjectMemberGrantSource2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Neon.ProjectMemberOrgRole?), TypeInfoPropertyName = "NullableProjectMemberOrgRole2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Neon.ConsumptionHistoryDegradedSource?), TypeInfoPropertyName = "NullableConsumptionHistoryDegradedSource2")]
-    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Neon.ConsumptionHistoryGranularity?), TypeInfoPropertyName = "NullableConsumptionHistoryGranularity2")]
-    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Neon.ConsumptionHistoryGroupBy?), TypeInfoPropertyName = "NullableConsumptionHistoryGroupBy2")]
-    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Neon.BranchRecoveryInfoDeletionMethod?), TypeInfoPropertyName = "NullableBranchRecoveryInfoDeletionMethod2")]
     internal sealed partial class SourceGenerationContextChunk0 : global::System.Text.Json.Serialization.JsonSerializerContext
     {
     }
@@ -526,6 +526,9 @@ namespace Neon
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Neon.AllOf<global::Neon.ProjectResponse, global::Neon.ConnectionURIsResponse, global::Neon.RolesResponse, global::Neon.DatabasesResponse, global::Neon.OperationsResponse, global::Neon.BranchResponse, global::Neon.EndpointsResponse>), TypeInfoPropertyName = "EndpointsResponse_94af327886d2127e")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Neon.AllOf<global::Neon.ProjectResponse, global::Neon.ConnectionURIsResponse, global::Neon.RolesResponse, global::Neon.DatabasesResponse, global::Neon.OperationsResponse, global::Neon.BranchResponse, global::Neon.EndpointsResponse>?), TypeInfoPropertyName = "EndpointsResponse_18e24691ef0e4f53")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Neon.AllOf<global::Neon.BranchResponse, global::Neon.EndpointsResponse, global::Neon.OperationsResponse, global::Neon.RolesResponse, global::Neon.DatabasesResponse, global::Neon.ConnectionURIsOptionalResponse>?), TypeInfoPropertyName = "ConnectionURIsOptionalResponse_dba8030245622754")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Neon.ConsumptionHistoryGranularity?), TypeInfoPropertyName = "NullableConsumptionHistoryGranularity2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Neon.ConsumptionHistoryGroupBy?), TypeInfoPropertyName = "NullableConsumptionHistoryGroupBy2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Neon.BranchRecoveryInfoDeletionMethod?), TypeInfoPropertyName = "NullableBranchRecoveryInfoDeletionMethod2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Neon.EndpointType?), TypeInfoPropertyName = "NullableEndpointType2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Neon.BranchAnonymizedCreateRequest?), TypeInfoPropertyName = "NullableBranchAnonymizedCreateRequest2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Neon.EndpointState?), TypeInfoPropertyName = "NullableEndpointState2")]
@@ -533,6 +536,7 @@ namespace Neon
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Neon.EndpointPoolerMode?), TypeInfoPropertyName = "NullableEndpointPoolerMode2")]
     #pragma warning restore CS0618
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Neon.VPCEndpointWithRegion?), TypeInfoPropertyName = "NullableVPCEndpointWithRegion2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Neon.RoleMembershipRequestItem?), TypeInfoPropertyName = "NullableRoleMembershipRequestItem2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Neon.RoleUpdateRequestRoleType?), TypeInfoPropertyName = "NullableRoleUpdateRequestRoleType2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Neon.PaymentSourceBankCardBrand?), TypeInfoPropertyName = "NullablePaymentSourceBankCardBrand2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Neon.BillingAccountState?), TypeInfoPropertyName = "NullableBillingAccountState2")]
@@ -641,6 +645,7 @@ namespace Neon
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<global::Neon.VPCEndpoint>))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<global::Neon.VPCEndpointWithRegion>))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<global::Neon.Endpoint>))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<global::Neon.RoleMembershipRequestItem>))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<global::Neon.Role>))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<global::Neon.Database>))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<global::Neon.Organization>))]
@@ -835,6 +840,10 @@ namespace Neon
                     || typeToConvert == typeof(global::Neon.EndpointPoolerMode)
 
                     || typeToConvert == typeof(global::Neon.EndpointPoolerMode?)
+
+                    || typeToConvert == typeof(global::Neon.RoleMembershipRequestItem)
+
+                    || typeToConvert == typeof(global::Neon.RoleMembershipRequestItem?)
 
                     || typeToConvert == typeof(global::Neon.RoleUpdateRequestRoleType)
 
@@ -1219,6 +1228,16 @@ namespace Neon
                 if (typeToConvert == typeof(global::Neon.EndpointPoolerMode?))
                 {
                     return new global::Neon.JsonConverters.EndpointPoolerModeNullableJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::Neon.RoleMembershipRequestItem))
+                {
+                    return new global::Neon.JsonConverters.RoleMembershipRequestItemJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::Neon.RoleMembershipRequestItem?))
+                {
+                    return new global::Neon.JsonConverters.RoleMembershipRequestItemNullableJsonConverter();
                 }
 
                 if (typeToConvert == typeof(global::Neon.RoleUpdateRequestRoleType))

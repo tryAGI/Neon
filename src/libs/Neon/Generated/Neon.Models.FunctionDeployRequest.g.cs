@@ -96,7 +96,7 @@ namespace Neon
         /// runtime never changes, so naming a different one is refused.<br/>
         /// `python314` runs a Python ASGI app from a bundle the Neon CLI<br/>
         /// builds. It is available only to accounts it is enabled for;<br/>
-        /// others get HTTP 403.
+        /// others get HTTP 403 with code `function_runtime_unavailable`.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("runtime")]
         [global::System.Text.Json.Serialization.JsonConverter(typeof(global::Neon.JsonConverters.FunctionDeployRequestRuntimeJsonConverter))]
@@ -132,6 +132,21 @@ namespace Neon
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("config")]
         public string? Config { get; set; }
+
+        /// <summary>
+        /// Maximum number of WebSocket connections one instance of the<br/>
+        /// function holds at the same time. A WebSocket stays on the<br/>
+        /// instance that accepted it until it closes, so this bounds how<br/>
+        /// many sessions share one instance's CPU, memory and failures.<br/>
+        /// HTTP requests do not count toward it; Neon sets HTTP<br/>
+        /// concurrency per instance. If you omit it, Neon keeps the value<br/>
+        /// you last set on a successful deployment, or applies its<br/>
+        /// default. Supplying it is rejected with 400 where it is not<br/>
+        /// available for your project, and so are values above the limit<br/>
+        /// currently allowed for your project.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("concurrency")]
+        public int? Concurrency { get; set; }
 
         /// <summary>
         /// Additional properties that are not explicitly defined in the schema
@@ -224,7 +239,7 @@ namespace Neon
         /// runtime never changes, so naming a different one is refused.<br/>
         /// `python314` runs a Python ASGI app from a bundle the Neon CLI<br/>
         /// builds. It is available only to accounts it is enabled for;<br/>
-        /// others get HTTP 403.
+        /// others get HTTP 403 with code `function_runtime_unavailable`.
         /// </param>
         /// <param name="environment">
         /// Optional JSON object (a string-to-string map) patching the<br/>
@@ -251,6 +266,18 @@ namespace Neon
         /// the project, a deployment that supplies `config` is rejected (400,<br/>
         /// `function_config_variables_unavailable`).
         /// </param>
+        /// <param name="concurrency">
+        /// Maximum number of WebSocket connections one instance of the<br/>
+        /// function holds at the same time. A WebSocket stays on the<br/>
+        /// instance that accepted it until it closes, so this bounds how<br/>
+        /// many sessions share one instance's CPU, memory and failures.<br/>
+        /// HTTP requests do not count toward it; Neon sets HTTP<br/>
+        /// concurrency per instance. If you omit it, Neon keeps the value<br/>
+        /// you last set on a successful deployment, or applies its<br/>
+        /// default. Supplying it is rejected with 400 where it is not<br/>
+        /// available for your project, and so are values above the limit<br/>
+        /// currently allowed for your project.
+        /// </param>
 #if NET7_0_OR_GREATER
         [global::System.Diagnostics.CodeAnalysis.SetsRequiredMembers]
 #endif
@@ -259,13 +286,15 @@ namespace Neon
             string? zipname,
             global::Neon.FunctionDeployRequestRuntime? runtime,
             string? environment,
-            string? config)
+            string? config,
+            int? concurrency)
         {
             this.Zip = zip;
             this.Zipname = zipname;
             this.Runtime = runtime;
             this.Environment = environment;
             this.Config = config;
+            this.Concurrency = concurrency;
         }
 
         /// <summary>

@@ -7,11 +7,13 @@ namespace Neon
         /// <summary>
         /// Deploy code to a function<br/>
         /// Creates a deployment for the function. Supply any subset of zip,<br/>
-        /// environment, config, and runtime; omitted fields inherit the<br/>
-        /// function's latest successful deployment. A deployment whose build<br/>
+        /// environment, config, runtime, and concurrency; omitted fields inherit<br/>
+        /// the function's latest successful deployment. A deployment whose build<br/>
         /// failed is never inherited from, so resend its changes with the next<br/>
         /// deployment. At least one field must be supplied. The first deployment<br/>
         /// of a function must include zip. The newest deployment becomes active.<br/>
+        /// A deployment that changes only concurrency reuses the latest successful<br/>
+        /// deployment's bundle.<br/>
         /// Environment variables are classified per name as either a **secret**<br/>
         /// (write-only; set through `environment`) or **config** (readable; set<br/>
         /// through `config`). A name is in exactly one class. A secret can never be<br/>
@@ -37,11 +39,13 @@ namespace Neon
         /// <summary>
         /// Deploy code to a function<br/>
         /// Creates a deployment for the function. Supply any subset of zip,<br/>
-        /// environment, config, and runtime; omitted fields inherit the<br/>
-        /// function's latest successful deployment. A deployment whose build<br/>
+        /// environment, config, runtime, and concurrency; omitted fields inherit<br/>
+        /// the function's latest successful deployment. A deployment whose build<br/>
         /// failed is never inherited from, so resend its changes with the next<br/>
         /// deployment. At least one field must be supplied. The first deployment<br/>
         /// of a function must include zip. The newest deployment becomes active.<br/>
+        /// A deployment that changes only concurrency reuses the latest successful<br/>
+        /// deployment's bundle.<br/>
         /// Environment variables are classified per name as either a **secret**<br/>
         /// (write-only; set through `environment`) or **config** (readable; set<br/>
         /// through `config`). A name is in exactly one class. A secret can never be<br/>
@@ -67,11 +71,13 @@ namespace Neon
         /// <summary>
         /// Deploy code to a function<br/>
         /// Creates a deployment for the function. Supply any subset of zip,<br/>
-        /// environment, config, and runtime; omitted fields inherit the<br/>
-        /// function's latest successful deployment. A deployment whose build<br/>
+        /// environment, config, runtime, and concurrency; omitted fields inherit<br/>
+        /// the function's latest successful deployment. A deployment whose build<br/>
         /// failed is never inherited from, so resend its changes with the next<br/>
         /// deployment. At least one field must be supplied. The first deployment<br/>
         /// of a function must include zip. The newest deployment becomes active.<br/>
+        /// A deployment that changes only concurrency reuses the latest successful<br/>
+        /// deployment's bundle.<br/>
         /// Environment variables are classified per name as either a **secret**<br/>
         /// (write-only; set through `environment`) or **config** (readable; set<br/>
         /// through `config`). A name is in exactly one class. A secret can never be<br/>
@@ -164,7 +170,7 @@ namespace Neon
         /// runtime never changes, so naming a different one is refused.<br/>
         /// `python314` runs a Python ASGI app from a bundle the Neon CLI<br/>
         /// builds. It is available only to accounts it is enabled for;<br/>
-        /// others get HTTP 403.
+        /// others get HTTP 403 with code `function_runtime_unavailable`.
         /// </param>
         /// <param name="environment">
         /// Optional JSON object (a string-to-string map) patching the<br/>
@@ -191,6 +197,18 @@ namespace Neon
         /// the project, a deployment that supplies `config` is rejected (400,<br/>
         /// `function_config_variables_unavailable`).
         /// </param>
+        /// <param name="concurrency">
+        /// Maximum number of WebSocket connections one instance of the<br/>
+        /// function holds at the same time. A WebSocket stays on the<br/>
+        /// instance that accepted it until it closes, so this bounds how<br/>
+        /// many sessions share one instance's CPU, memory and failures.<br/>
+        /// HTTP requests do not count toward it; Neon sets HTTP<br/>
+        /// concurrency per instance. If you omit it, Neon keeps the value<br/>
+        /// you last set on a successful deployment, or applies its<br/>
+        /// default. Supplying it is rejected with 400 where it is not<br/>
+        /// available for your project, and so are values above the limit<br/>
+        /// currently allowed for your project.
+        /// </param>
         /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>
         /// <param name="cancellationToken">The token to cancel the operation with</param>
         /// <exception cref="global::System.InvalidOperationException"></exception>
@@ -203,6 +221,7 @@ namespace Neon
             global::Neon.FunctionDeployRequestRuntime? runtime = default,
             string? environment = default,
             string? config = default,
+            int? concurrency = default,
             global::Neon.AutoSDKRequestOptions? requestOptions = default,
             global::System.Threading.CancellationToken cancellationToken = default);
     }

@@ -9,7 +9,9 @@ namespace Neon
     public sealed partial class RoleUpdateRequest
     {
         /// <summary>
-        ///
+        /// Properties of the role to update. Omitted attributes and membership_roles<br/>
+        /// remain unchanged. Attributes can only be set without neon_superuser membership;<br/>
+        /// send membership_roles: [] to remove that membership in the same request.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("role")]
         [global::System.Text.Json.Serialization.JsonRequired]
@@ -24,7 +26,11 @@ namespace Neon
         /// <summary>
         /// Initializes a new instance of the <see cref="RoleUpdateRequest" /> class.
         /// </summary>
-        /// <param name="role"></param>
+        /// <param name="role">
+        /// Properties of the role to update. Omitted attributes and membership_roles<br/>
+        /// remain unchanged. Attributes can only be set without neon_superuser membership;<br/>
+        /// send membership_roles: [] to remove that membership in the same request.
+        /// </param>
 #if NET7_0_OR_GREATER
         [global::System.Diagnostics.CodeAnalysis.SetsRequiredMembers]
 #endif
