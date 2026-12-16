@@ -9,7 +9,7 @@ namespace Neon
     /// runtime never changes, so naming a different one is refused.<br/>
     /// `python314` runs a Python ASGI app from a bundle the Neon CLI<br/>
     /// builds. It is available only to accounts it is enabled for;<br/>
-    /// others get HTTP 403.
+    /// others get HTTP 403 with code `function_runtime_unavailable`.
     /// </summary>
     public enum FunctionDeployRequestRuntime
     {

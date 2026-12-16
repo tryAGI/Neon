@@ -571,7 +571,11 @@ namespace Neon
         /// <param name="projectId"></param>
         /// <param name="branchId"></param>
         /// <param name="roleName"></param>
-        /// <param name="role"></param>
+        /// <param name="role">
+        /// Properties of the role to update. Omitted attributes and membership_roles<br/>
+        /// remain unchanged. Attributes can only be set without neon_superuser membership;<br/>
+        /// send membership_roles: [] to remove that membership in the same request.
+        /// </param>
         /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>
         /// <param name="cancellationToken">The token to cancel the operation with</param>
         /// <exception cref="global::System.InvalidOperationException"></exception>

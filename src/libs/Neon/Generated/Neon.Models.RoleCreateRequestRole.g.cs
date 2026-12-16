@@ -4,7 +4,8 @@
 namespace Neon
 {
     /// <summary>
-    /// Properties of the role to create.
+    /// Properties of the role to create. Omitted membership_roles defaults to<br/>
+    /// ["neon_superuser"]. To set attributes, explicitly send membership_roles: [].
     /// </summary>
     public sealed partial class RoleCreateRequestRole
     {

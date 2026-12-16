@@ -6,10 +6,11 @@ namespace Neon
     {
         /// <summary>
         /// List branch log field values<br/>
-        /// Lists the distinct values observed for a low-cardinality log field in<br/>
-        /// the requested time range. Call the log fields endpoint first to learn<br/>
-        /// which `field_name` values this branch supports; a field that branch has<br/>
-        /// never emitted is rejected with `unknown_field`.<br/>
+        /// Lists the distinct values observed for a low-cardinality stream label<br/>
+        /// in the requested time range. Read the `fields` array from the log fields<br/>
+        /// endpoint to discover names available for lookup. An unadvertised name is<br/>
+        /// rejected with `unknown_field`; an advertised label with no values in the<br/>
+        /// requested window returns an empty list.<br/>
         /// Give the window either as `since` or as an explicit `start_time`;<br/>
         /// supplying both is rejected. If neither is given, the previous six hours<br/>
         /// are used. The maximum supported time range is seven days.<br/>
@@ -47,10 +48,11 @@ namespace Neon
             global::System.Threading.CancellationToken cancellationToken = default);
         /// <summary>
         /// List branch log field values<br/>
-        /// Lists the distinct values observed for a low-cardinality log field in<br/>
-        /// the requested time range. Call the log fields endpoint first to learn<br/>
-        /// which `field_name` values this branch supports; a field that branch has<br/>
-        /// never emitted is rejected with `unknown_field`.<br/>
+        /// Lists the distinct values observed for a low-cardinality stream label<br/>
+        /// in the requested time range. Read the `fields` array from the log fields<br/>
+        /// endpoint to discover names available for lookup. An unadvertised name is<br/>
+        /// rejected with `unknown_field`; an advertised label with no values in the<br/>
+        /// requested window returns an empty list.<br/>
         /// Give the window either as `since` or as an explicit `start_time`;<br/>
         /// supplying both is rejected. If neither is given, the previous six hours<br/>
         /// are used. The maximum supported time range is seven days.<br/>

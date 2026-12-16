@@ -32,8 +32,8 @@ namespace Neon
         /// - `conflicting_time_range`: both `since` and `start_time` were supplied.<br/>
         /// - `invalid_cursor`: the supplied `cursor` is malformed, expired, or was issued for a<br/>
         ///   different query.<br/>
-        /// - `unknown_field`: the requested `field_name` is not one of the fields the log fields<br/>
-        ///   endpoint reports for this branch.<br/>
+        /// - `unknown_field`: the requested `field_name` is not one of the names the log fields<br/>
+        ///   endpoint returns.<br/>
         /// - `invalid_logql`: the effective log query is malformed, uses an unsupported<br/>
         ///   construct, or exceeds 16,384 bytes after structured filters are compiled,<br/>
         ///   values are quoted, and source exclusions are applied. The size limit applies<br/>
@@ -71,8 +71,8 @@ namespace Neon
         /// - `conflicting_time_range`: both `since` and `start_time` were supplied.<br/>
         /// - `invalid_cursor`: the supplied `cursor` is malformed, expired, or was issued for a<br/>
         ///   different query.<br/>
-        /// - `unknown_field`: the requested `field_name` is not one of the fields the log fields<br/>
-        ///   endpoint reports for this branch.<br/>
+        /// - `unknown_field`: the requested `field_name` is not one of the names the log fields<br/>
+        ///   endpoint returns.<br/>
         /// - `invalid_logql`: the effective log query is malformed, uses an unsupported<br/>
         ///   construct, or exceeds 16,384 bytes after structured filters are compiled,<br/>
         ///   values are quoted, and source exclusions are applied. The size limit applies<br/>

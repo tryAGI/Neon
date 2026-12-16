@@ -9,10 +9,10 @@ namespace Neon
     public sealed partial class ProjectBranchLogFieldsResponse
     {
         /// <summary>
-        /// Log field names observed on this branch, each usable as `field_name`<br/>
-        /// on the log field-values endpoint. Computed per branch rather than<br/>
-        /// fixed by this specification, so clients should not assume a<br/>
-        /// particular set.
+        /// The low-cardinality stream-label names currently returned for value<br/>
+        /// discovery include `service_name`, `severity_text`, `scope_name`, and<br/>
+        /// `entity_type`. Read this array to discover names available for value<br/>
+        /// lookup; it does not enumerate every stored log attribute.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("fields")]
         [global::System.Text.Json.Serialization.JsonRequired]
@@ -28,10 +28,10 @@ namespace Neon
         /// Initializes a new instance of the <see cref="ProjectBranchLogFieldsResponse" /> class.
         /// </summary>
         /// <param name="fields">
-        /// Log field names observed on this branch, each usable as `field_name`<br/>
-        /// on the log field-values endpoint. Computed per branch rather than<br/>
-        /// fixed by this specification, so clients should not assume a<br/>
-        /// particular set.
+        /// The low-cardinality stream-label names currently returned for value<br/>
+        /// discovery include `service_name`, `severity_text`, `scope_name`, and<br/>
+        /// `entity_type`. Read this array to discover names available for value<br/>
+        /// lookup; it does not enumerate every stored log attribute.
         /// </param>
 #if NET7_0_OR_GREATER
         [global::System.Diagnostics.CodeAnalysis.SetsRequiredMembers]

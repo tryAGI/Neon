@@ -75,6 +75,18 @@ namespace Neon
         /// the same timestamp.<br/>
         /// If no time range is supplied, the query covers the previous hour. The<br/>
         /// maximum supported time range is seven days. `end_time` is exclusive.<br/>
+        /// Use this operation when you want API v2's JSON `logs` records: it accepts<br/>
+        /// structured filters or a `logql` expression and provides `next_cursor`<br/>
+        /// when page continuation is safe. For example, a structured request body<br/>
+        /// can be `{"since":"15m","service_name":"postgres","limit":100}`.<br/>
+        /// If your client expects Loki's `streams` envelope, use the Console<br/>
+        /// telemetry route<br/>
+        /// `GET /telemetry/v1/projects/{project_id}/branches/{branch_id}/loki/api/v1/query_range`<br/>
+        /// with a supported LogQL `query`, for example<br/>
+        /// `{service_name="postgres"} |= "ERROR"`, and a time window such as<br/>
+        /// `since=15m`. A row-capped result can include a `warnings` entry. This<br/>
+        /// route has no cursor field; the two surfaces have different request and<br/>
+        /// response contracts.<br/>
         /// **Note**: This endpoint is currently in Private Beta.
         /// </summary>
         /// <param name="projectId"></param>
@@ -132,6 +144,18 @@ namespace Neon
         /// the same timestamp.<br/>
         /// If no time range is supplied, the query covers the previous hour. The<br/>
         /// maximum supported time range is seven days. `end_time` is exclusive.<br/>
+        /// Use this operation when you want API v2's JSON `logs` records: it accepts<br/>
+        /// structured filters or a `logql` expression and provides `next_cursor`<br/>
+        /// when page continuation is safe. For example, a structured request body<br/>
+        /// can be `{"since":"15m","service_name":"postgres","limit":100}`.<br/>
+        /// If your client expects Loki's `streams` envelope, use the Console<br/>
+        /// telemetry route<br/>
+        /// `GET /telemetry/v1/projects/{project_id}/branches/{branch_id}/loki/api/v1/query_range`<br/>
+        /// with a supported LogQL `query`, for example<br/>
+        /// `{service_name="postgres"} |= "ERROR"`, and a time window such as<br/>
+        /// `since=15m`. A row-capped result can include a `warnings` entry. This<br/>
+        /// route has no cursor field; the two surfaces have different request and<br/>
+        /// response contracts.<br/>
         /// **Note**: This endpoint is currently in Private Beta.
         /// </summary>
         /// <param name="projectId"></param>
@@ -685,6 +709,18 @@ namespace Neon
         /// the same timestamp.<br/>
         /// If no time range is supplied, the query covers the previous hour. The<br/>
         /// maximum supported time range is seven days. `end_time` is exclusive.<br/>
+        /// Use this operation when you want API v2's JSON `logs` records: it accepts<br/>
+        /// structured filters or a `logql` expression and provides `next_cursor`<br/>
+        /// when page continuation is safe. For example, a structured request body<br/>
+        /// can be `{"since":"15m","service_name":"postgres","limit":100}`.<br/>
+        /// If your client expects Loki's `streams` envelope, use the Console<br/>
+        /// telemetry route<br/>
+        /// `GET /telemetry/v1/projects/{project_id}/branches/{branch_id}/loki/api/v1/query_range`<br/>
+        /// with a supported LogQL `query`, for example<br/>
+        /// `{service_name="postgres"} |= "ERROR"`, and a time window such as<br/>
+        /// `since=15m`. A row-capped result can include a `warnings` entry. This<br/>
+        /// route has no cursor field; the two surfaces have different request and<br/>
+        /// response contracts.<br/>
         /// **Note**: This endpoint is currently in Private Beta.
         /// </summary>
         /// <param name="projectId"></param>
