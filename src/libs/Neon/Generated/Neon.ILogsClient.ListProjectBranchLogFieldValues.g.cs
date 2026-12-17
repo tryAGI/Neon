@@ -6,14 +6,11 @@ namespace Neon
     {
         /// <summary>
         /// List branch log field values<br/>
-        /// Lists the distinct values observed for a low-cardinality stream label<br/>
-        /// in the requested time range. Read the `fields` array from the log fields<br/>
-        /// endpoint to discover names available for lookup. An unadvertised name is<br/>
-        /// rejected with `unknown_field`; an advertised label with no values in the<br/>
-        /// requested window returns an empty list.<br/>
-        /// Give the window either as `since` or as an explicit `start_time`;<br/>
-        /// supplying both is rejected. If neither is given, the previous six hours<br/>
-        /// are used. The maximum supported time range is seven days.<br/>
+        /// Lists distinct values of a field advertised by the log fields endpoint<br/>
+        /// in the requested window. Other names return `unknown_field`; an<br/>
+        /// advertised field with no values in the window returns an empty list.<br/>
+        /// Choose `since` or `start_time`, never both. The default window is the<br/>
+        /// previous six hours; the maximum is seven days.<br/>
         /// **Note**: This endpoint is currently in Private Beta.
         /// </summary>
         /// <param name="since">
@@ -48,14 +45,11 @@ namespace Neon
             global::System.Threading.CancellationToken cancellationToken = default);
         /// <summary>
         /// List branch log field values<br/>
-        /// Lists the distinct values observed for a low-cardinality stream label<br/>
-        /// in the requested time range. Read the `fields` array from the log fields<br/>
-        /// endpoint to discover names available for lookup. An unadvertised name is<br/>
-        /// rejected with `unknown_field`; an advertised label with no values in the<br/>
-        /// requested window returns an empty list.<br/>
-        /// Give the window either as `since` or as an explicit `start_time`;<br/>
-        /// supplying both is rejected. If neither is given, the previous six hours<br/>
-        /// are used. The maximum supported time range is seven days.<br/>
+        /// Lists distinct values of a field advertised by the log fields endpoint<br/>
+        /// in the requested window. Other names return `unknown_field`; an<br/>
+        /// advertised field with no values in the window returns an empty list.<br/>
+        /// Choose `since` or `start_time`, never both. The default window is the<br/>
+        /// previous six hours; the maximum is seven days.<br/>
         /// **Note**: This endpoint is currently in Private Beta.
         /// </summary>
         /// <param name="since">

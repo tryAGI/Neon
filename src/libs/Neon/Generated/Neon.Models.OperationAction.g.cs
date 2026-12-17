@@ -156,6 +156,54 @@ namespace Neon
         ///
         /// </summary>
         UpdateCatalog,
+        /// <summary>
+        ///
+        /// </summary>
+        UpgradePgVersionCleanup,
+        /// <summary>
+        ///
+        /// </summary>
+        UpgradePgVersionCreateTarget,
+        /// <summary>
+        ///
+        /// </summary>
+        UpgradePgVersionCutover,
+        /// <summary>
+        ///
+        /// </summary>
+        UpgradePgVersionDeleteWorker,
+        /// <summary>
+        ///
+        /// </summary>
+        UpgradePgVersionFence,
+        /// <summary>
+        ///
+        /// </summary>
+        UpgradePgVersionPrecheck,
+        /// <summary>
+        ///
+        /// </summary>
+        UpgradePgVersionPrepare,
+        /// <summary>
+        ///
+        /// </summary>
+        UpgradePgVersionRestartCompute,
+        /// <summary>
+        ///
+        /// </summary>
+        UpgradePgVersionRestore,
+        /// <summary>
+        ///
+        /// </summary>
+        UpgradePgVersionRollback,
+        /// <summary>
+        ///
+        /// </summary>
+        UpgradePgVersionRun,
+        /// <summary>
+        ///
+        /// </summary>
+        UpgradePgVersionValidateTarget,
     }
 
     /// <summary>
@@ -207,6 +255,18 @@ namespace Neon
                 OperationAction.TimelineUnarchive => "timeline_unarchive",
                 OperationAction.TimelineUpdateProtectedConfig => "timeline_update_protected_config",
                 OperationAction.UpdateCatalog => "update_catalog",
+                OperationAction.UpgradePgVersionCleanup => "upgrade_pg_version_cleanup",
+                OperationAction.UpgradePgVersionCreateTarget => "upgrade_pg_version_create_target",
+                OperationAction.UpgradePgVersionCutover => "upgrade_pg_version_cutover",
+                OperationAction.UpgradePgVersionDeleteWorker => "upgrade_pg_version_delete_worker",
+                OperationAction.UpgradePgVersionFence => "upgrade_pg_version_fence",
+                OperationAction.UpgradePgVersionPrecheck => "upgrade_pg_version_precheck",
+                OperationAction.UpgradePgVersionPrepare => "upgrade_pg_version_prepare",
+                OperationAction.UpgradePgVersionRestartCompute => "upgrade_pg_version_restart_compute",
+                OperationAction.UpgradePgVersionRestore => "upgrade_pg_version_restore",
+                OperationAction.UpgradePgVersionRollback => "upgrade_pg_version_rollback",
+                OperationAction.UpgradePgVersionRun => "upgrade_pg_version_run",
+                OperationAction.UpgradePgVersionValidateTarget => "upgrade_pg_version_validate_target",
                 _ => throw new global::System.ArgumentOutOfRangeException(nameof(value), value, null),
             };
         }
@@ -254,6 +314,18 @@ namespace Neon
                 "timeline_unarchive" => OperationAction.TimelineUnarchive,
                 "timeline_update_protected_config" => OperationAction.TimelineUpdateProtectedConfig,
                 "update_catalog" => OperationAction.UpdateCatalog,
+                "upgrade_pg_version_cleanup" => OperationAction.UpgradePgVersionCleanup,
+                "upgrade_pg_version_create_target" => OperationAction.UpgradePgVersionCreateTarget,
+                "upgrade_pg_version_cutover" => OperationAction.UpgradePgVersionCutover,
+                "upgrade_pg_version_delete_worker" => OperationAction.UpgradePgVersionDeleteWorker,
+                "upgrade_pg_version_fence" => OperationAction.UpgradePgVersionFence,
+                "upgrade_pg_version_precheck" => OperationAction.UpgradePgVersionPrecheck,
+                "upgrade_pg_version_prepare" => OperationAction.UpgradePgVersionPrepare,
+                "upgrade_pg_version_restart_compute" => OperationAction.UpgradePgVersionRestartCompute,
+                "upgrade_pg_version_restore" => OperationAction.UpgradePgVersionRestore,
+                "upgrade_pg_version_rollback" => OperationAction.UpgradePgVersionRollback,
+                "upgrade_pg_version_run" => OperationAction.UpgradePgVersionRun,
+                "upgrade_pg_version_validate_target" => OperationAction.UpgradePgVersionValidateTarget,
                 _ => null,
             };
         }
