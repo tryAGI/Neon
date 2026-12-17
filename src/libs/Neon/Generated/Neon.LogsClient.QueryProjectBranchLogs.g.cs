@@ -788,20 +788,16 @@ namespace Neon
         /// silently matching nothing.
         /// </param>
         /// <param name="logql">
-        /// Escape hatch for selections the structured filters cannot express: a<br/>
-        /// raw LogQL expression, evaluated against this branch's log stream.<br/>
-        /// Supported forms include one stream selector with `=`, `!=`, `=~`,<br/>
-        /// and `!~` matchers, followed by optional line filters using `|=`,<br/>
-        /// `!=`, `|~`, and `!~`. Matcher and filter values must be quoted strings.<br/>
-        /// For example, `{service_name="postgres"} |= "ERROR"` selects matching<br/>
-        /// log lines containing `ERROR`. Parser stages such as `| json` and<br/>
-        /// `| logfmt`, aggregations, formatting stages such as `label_format`,<br/>
-        /// `unwrap`, binary expressions, and multiple stream selectors are not<br/>
-        /// supported. Unsupported expressions return `invalid_logql`.<br/>
-        /// Supplying this alongside any structured filter is rejected with<br/>
-        /// `conflicting_filters`. `limit`, `sort_order`, and the time window<br/>
-        /// still apply. The supported query-language subset may evolve;<br/>
-        /// prefer structured filters where they suffice.<br/>
+        /// LogQL over this branch's logs: one selector with `=`, `!=`, `=~`,<br/>
+        /// or `!~` matchers, optional string metadata predicates (`| name="value"`),<br/>
+        /// and line filters (`|=`, `!=`, `|~`, `!~`). Quote matcher/filter values.<br/>
+        /// Metadata uses normalized scalar attribute names, for example<br/>
+        /// `{entity_type="pg_endpoint"} | log_source="postgres"`.<br/>
+        /// Parser/formatting stages (`json`, `logfmt`, `label_format`, `unwrap`),<br/>
+        /// aggregations, binary expressions and multiple selectors return<br/>
+        /// `invalid_logql`. Combining LogQL with structured filters returns<br/>
+        /// `conflicting_filters`; time, `limit`, and `sort_order` still apply.<br/>
+        /// The subset may evolve; prefer structured filters when sufficient.<br/>
         /// Example: {entity_type="function"} |~ "(?i)timeout"
         /// </param>
         /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>

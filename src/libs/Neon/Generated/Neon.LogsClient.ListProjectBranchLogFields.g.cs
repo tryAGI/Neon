@@ -45,19 +45,14 @@ namespace Neon
 
         /// <summary>
         /// List branch log fields<br/>
-        /// The `fields` array currently contains `service_name`, `severity_text`,<br/>
-        /// `scope_name`, and `entity_type`, matching the names returned by the<br/>
-        /// Console telemetry Loki route<br/>
+        /// Read `fields` to discover names accepted for value lookup, such as<br/>
+        /// `service_name` and `entity_type`; it does not list every stored attribute.<br/>
+        /// Discover Loki names separately with<br/>
         /// `GET /telemetry/v1/projects/{project_id}/branches/{branch_id}/loki/api/v1/labels`.<br/>
-        /// Read `fields` in this response to discover names available for value<br/>
-        /// lookup; it does not list every stored log attribute.<br/>
-        /// For Loki's `status`/`data` response shape, use the telemetry route<br/>
-        /// `GET /telemetry/v1/projects/{project_id}/branches/{branch_id}/loki/api/v1/label/{name}/values`.<br/>
-        /// The API v2 field-values route returns `values` and `is_truncated`; Loki<br/>
-        /// returns `data` and may include `warnings` when results are capped. Neither<br/>
-        /// route has cursor pagination. API v2 returns `unknown_field` for an<br/>
-        /// unadvertised name; Loki returns an empty `data` list for an unsupported<br/>
-        /// label name.<br/>
+        /// Its sibling `/label/{name}/values` returns `status`/`data`, with optional<br/>
+        /// `warnings` when capped; API v2 returns `values`/`is_truncated`. Neither<br/>
+        /// paginates. API v2 rejects unadvertised names with `unknown_field`;<br/>
+        /// Loki returns empty `data` for unsupported names.<br/>
         /// **Note**: This endpoint is currently in Private Beta.
         /// </summary>
         /// <param name="projectId"></param>
@@ -82,19 +77,14 @@ namespace Neon
         }
         /// <summary>
         /// List branch log fields<br/>
-        /// The `fields` array currently contains `service_name`, `severity_text`,<br/>
-        /// `scope_name`, and `entity_type`, matching the names returned by the<br/>
-        /// Console telemetry Loki route<br/>
+        /// Read `fields` to discover names accepted for value lookup, such as<br/>
+        /// `service_name` and `entity_type`; it does not list every stored attribute.<br/>
+        /// Discover Loki names separately with<br/>
         /// `GET /telemetry/v1/projects/{project_id}/branches/{branch_id}/loki/api/v1/labels`.<br/>
-        /// Read `fields` in this response to discover names available for value<br/>
-        /// lookup; it does not list every stored log attribute.<br/>
-        /// For Loki's `status`/`data` response shape, use the telemetry route<br/>
-        /// `GET /telemetry/v1/projects/{project_id}/branches/{branch_id}/loki/api/v1/label/{name}/values`.<br/>
-        /// The API v2 field-values route returns `values` and `is_truncated`; Loki<br/>
-        /// returns `data` and may include `warnings` when results are capped. Neither<br/>
-        /// route has cursor pagination. API v2 returns `unknown_field` for an<br/>
-        /// unadvertised name; Loki returns an empty `data` list for an unsupported<br/>
-        /// label name.<br/>
+        /// Its sibling `/label/{name}/values` returns `status`/`data`, with optional<br/>
+        /// `warnings` when capped; API v2 returns `values`/`is_truncated`. Neither<br/>
+        /// paginates. API v2 rejects unadvertised names with `unknown_field`;<br/>
+        /// Loki returns empty `data` for unsupported names.<br/>
         /// **Note**: This endpoint is currently in Private Beta.
         /// </summary>
         /// <param name="projectId"></param>
