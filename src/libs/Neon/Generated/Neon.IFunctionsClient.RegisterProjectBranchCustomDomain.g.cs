@@ -11,6 +11,14 @@ namespace Neon
         /// `entity_id`. In v1 only `entity_type: function` is supported (an<br/>
         /// unsupported type is rejected with `400`), where `entity_id` is the function<br/>
         /// slug and the function must already exist on the branch (else `404`).<br/>
+        /// Once transfer protection is enabled, new registrations require<br/>
+        /// an organization-owned project. Personal projects receive `422`.<br/>
+        /// When DNS verification is enforced, publish a TXT record at<br/>
+        /// `_neon-custom-domain.&lt;hostname&gt;` with value<br/>
+        /// `neon-custom-domain-verification=org:&lt;org-id&gt;` before registering.<br/>
+        /// Publish the TXT record directly. TXT records at a CNAME target are ignored.<br/>
+        /// A matching record authorizes any eligible project in that organization to claim<br/>
+        /// the hostname when it is free. Remove the record to revoke future reuse.<br/>
         /// The response includes the `cname_target` the customer must point their<br/>
         /// domain at with a CNAME record; the domain goes live only once that DNS<br/>
         /// resolves and a certificate is issued on the first request. A domain already<br/>
@@ -42,6 +50,14 @@ namespace Neon
         /// `entity_id`. In v1 only `entity_type: function` is supported (an<br/>
         /// unsupported type is rejected with `400`), where `entity_id` is the function<br/>
         /// slug and the function must already exist on the branch (else `404`).<br/>
+        /// Once transfer protection is enabled, new registrations require<br/>
+        /// an organization-owned project. Personal projects receive `422`.<br/>
+        /// When DNS verification is enforced, publish a TXT record at<br/>
+        /// `_neon-custom-domain.&lt;hostname&gt;` with value<br/>
+        /// `neon-custom-domain-verification=org:&lt;org-id&gt;` before registering.<br/>
+        /// Publish the TXT record directly. TXT records at a CNAME target are ignored.<br/>
+        /// A matching record authorizes any eligible project in that organization to claim<br/>
+        /// the hostname when it is free. Remove the record to revoke future reuse.<br/>
         /// The response includes the `cname_target` the customer must point their<br/>
         /// domain at with a CNAME record; the domain goes live only once that DNS<br/>
         /// resolves and a certificate is issued on the first request. A domain already<br/>
@@ -73,6 +89,14 @@ namespace Neon
         /// `entity_id`. In v1 only `entity_type: function` is supported (an<br/>
         /// unsupported type is rejected with `400`), where `entity_id` is the function<br/>
         /// slug and the function must already exist on the branch (else `404`).<br/>
+        /// Once transfer protection is enabled, new registrations require<br/>
+        /// an organization-owned project. Personal projects receive `422`.<br/>
+        /// When DNS verification is enforced, publish a TXT record at<br/>
+        /// `_neon-custom-domain.&lt;hostname&gt;` with value<br/>
+        /// `neon-custom-domain-verification=org:&lt;org-id&gt;` before registering.<br/>
+        /// Publish the TXT record directly. TXT records at a CNAME target are ignored.<br/>
+        /// A matching record authorizes any eligible project in that organization to claim<br/>
+        /// the hostname when it is free. Remove the record to revoke future reuse.<br/>
         /// The response includes the `cname_target` the customer must point their<br/>
         /// domain at with a CNAME record; the domain goes live only once that DNS<br/>
         /// resolves and a certificate is issued on the first request. A domain already<br/>
