@@ -9,7 +9,9 @@ namespace Neon
     public sealed partial class OrgApiKeyCreateRequestVariant2
     {
         /// <summary>
-        /// If set, the API key can access only this project
+        /// If set, the API key can access only this project. A project-scoped key doesn't inherit<br/>
+        /// its creator's organization admin permissions. It can't change the project's IP allowlist<br/>
+        /// or control access over the public internet or a VPC.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("project_id")]
         public string? ProjectId { get; set; }
@@ -24,7 +26,9 @@ namespace Neon
         /// Initializes a new instance of the <see cref="OrgApiKeyCreateRequestVariant2" /> class.
         /// </summary>
         /// <param name="projectId">
-        /// If set, the API key can access only this project
+        /// If set, the API key can access only this project. A project-scoped key doesn't inherit<br/>
+        /// its creator's organization admin permissions. It can't change the project's IP allowlist<br/>
+        /// or control access over the public internet or a VPC.
         /// </param>
 #if NET7_0_OR_GREATER
         [global::System.Diagnostics.CodeAnalysis.SetsRequiredMembers]
